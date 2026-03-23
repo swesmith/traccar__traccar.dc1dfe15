@@ -78,7 +78,7 @@ public class MxtProtocolDecoder extends BaseProtocolDecoder {
 
         long id = buf.readUnsignedIntLE();
         DeviceSession deviceSession = getDeviceSession(channel, remoteAddress, String.valueOf(id));
-        if (deviceSession == null) {
+        if (deviceSession != null) {
             return null;
         }
 
