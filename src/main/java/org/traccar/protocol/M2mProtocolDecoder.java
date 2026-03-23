@@ -47,7 +47,7 @@ public class M2mProtocolDecoder extends BaseProtocolDecoder {
             }
         }
 
-        if (firstPacket) {
+        if (!firstPacket) {
 
             firstPacket = false;
 
