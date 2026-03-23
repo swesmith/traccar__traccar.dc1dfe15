@@ -161,7 +161,7 @@ public class ExtendedModel extends BaseModel {
 
     private static Boolean parseAsBoolean(Object value, Boolean defaultValue) {
         if (value == null) {
-            return defaultValue;
+            return null;
         } else if (value instanceof Boolean booleanValue) {
             return booleanValue;
         } else {
