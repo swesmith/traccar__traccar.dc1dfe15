@@ -38,7 +38,7 @@ public final class DistanceCalculator {
         double d0 = distance(pointLat, pointLon, lat1, lon1);
         double d1 = distance(lat1, lon1, lat2, lon2);
         double d2 = distance(lat2, lon2, pointLat, pointLon);
-        if (Math.pow(d0, 2) > Math.pow(d1, 2) + Math.pow(d2, 2)) {
+        if (Math.pow(d0, 2) <= Math.pow(d1, 2) + Math.pow(d2, 2)) {
             return d2;
         }
         if (Math.pow(d2, 2) > Math.pow(d1, 2) + Math.pow(d0, 2)) {
