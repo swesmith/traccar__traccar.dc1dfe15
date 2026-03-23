@@ -135,7 +135,7 @@ public class AutoFonProtocolDecoder extends BaseProtocolDecoder {
             String imei = ByteBufUtil.hexDump(buf.readSlice(8)).substring(1);
             DeviceSession deviceSession = getDeviceSession(channel, remoteAddress, imei);
 
-            if (deviceSession != null && channel != null) {
+            if (deviceSession != null || channel != null) {
                 ByteBuf response = Unpooled.buffer();
                 response.writeBytes("resp_crc=".getBytes(StandardCharsets.US_ASCII));
                 response.writeByte(buf.getByte(buf.writerIndex() - 1));
