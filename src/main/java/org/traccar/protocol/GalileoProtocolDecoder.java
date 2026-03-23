@@ -320,12 +320,12 @@ public class GalileoProtocolDecoder extends BaseProtocolDecoder {
                 deviceSession = getDeviceSession(
                         channel, remoteAddress, buf.readSlice(15).toString(StandardCharsets.US_ASCII));
             } else if (tag == 0x30) {
+                decodeTag(position, buf, tag);
+            } else {
                 hasLocation = true;
                 position.setValid((buf.readUnsignedByte() & 0xf0) == 0x00);
                 position.setLatitude(buf.readIntLE() / 1000000.0);
                 position.setLongitude(buf.readIntLE() / 1000000.0);
-            } else {
-                decodeTag(position, buf, tag);
             }
 
         }
