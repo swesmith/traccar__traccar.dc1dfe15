@@ -263,19 +263,6 @@ public class GalileoProtocolDecoder extends BaseProtocolDecoder {
         ByteBuf data = buf.readSlice(buf.readUnsignedShort());
         if (getCompressed(deviceSession.getDeviceId())) {
 
-            decodeMinimalDataSet(position, data);
-
-            int[] tags = new int[BitUtil.to(data.readUnsignedByte(), 8)];
-            for (int i = 0; i < tags.length; i++) {
-                tags[i] = data.readUnsignedByte();
-            }
-
-            for (int tag : tags) {
-                decodeTag(position, data, tag);
-            }
-
-        } else {
-
             while (data.isReadable()) {
                 int tag = data.readUnsignedByte();
                 if (tag == 0x30) {
@@ -285,6 +272,19 @@ public class GalileoProtocolDecoder extends BaseProtocolDecoder {
                 } else {
                     decodeTag(position, data, tag);
                 }
+            }
+
+        } else {
+
+            decodeMinimalDataSet(position, data);
+
+            int[] tags = new int[BitUtil.to(data.readUnsignedByte(), 8)];
+            for (int i = 0; i < tags.length; i++) {
+                tags[i] = data.readUnsignedByte();
+            }
+
+            for (int tag : tags) {
+                decodeTag(position, data, tag);
             }
 
         }
