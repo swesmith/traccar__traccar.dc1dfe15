@@ -72,29 +72,6 @@ public class WliProtocolDecoder extends BaseProtocolDecoder {
 
                 if (buf.getUnsignedByte(buf.readerIndex()) == 0xFF) {
 
-                    buf.readUnsignedByte(); // binary type indication
-                    int endIndex = buf.readUnsignedShort() + buf.readerIndex();
-
-                    if (fieldNumber == 52) {
-                        position.setValid(true);
-                        buf.readUnsignedByte(); // reason
-                        buf.readUnsignedByte(); // century
-                        DateBuilder dateBuilder = new DateBuilder()
-                                .setDate(buf.readUnsignedByte(), buf.readUnsignedByte(), buf.readUnsignedByte())
-                                .setTime(buf.readUnsignedByte(), buf.readUnsignedByte(), buf.readUnsignedByte());
-                        position.setFixTime(dateBuilder.getDate());
-                        position.setLatitude(buf.readInt() / 600000.0);
-                        position.setLongitude(buf.readInt() / 600000.0);
-                        position.setSpeed(buf.readUnsignedShort());
-                        position.setCourse(buf.readUnsignedShort() * 0.1);
-                        position.set(Position.KEY_ODOMETER, UnitsConverter.metersFromFeet(buf.readUnsignedInt()));
-                        position.setAltitude(buf.readInt() * 0.1);
-                    }
-
-                    buf.readerIndex(endIndex);
-
-                } else {
-
                     int endIndex = buf.indexOf(buf.readerIndex(), buf.writerIndex(), (byte) 0);
                     String value = buf.readCharSequence(
                             endIndex - buf.readerIndex(), StandardCharsets.US_ASCII).toString();
@@ -123,6 +100,29 @@ public class WliProtocolDecoder extends BaseProtocolDecoder {
                             case 255 -> position.setDeviceTime(new Date(Long.parseLong(value) * 1000));
                         }
                     }
+
+                } else {
+
+                    buf.readUnsignedByte(); // binary type indication
+                    int endIndex = buf.readUnsignedShort() + buf.readerIndex();
+
+                    if (fieldNumber == 52) {
+                        position.setValid(true);
+                        buf.readUnsignedByte(); // reason
+                        buf.readUnsignedByte(); // century
+                        DateBuilder dateBuilder = new DateBuilder()
+                                .setDate(buf.readUnsignedByte(), buf.readUnsignedByte(), buf.readUnsignedByte())
+                                .setTime(buf.readUnsignedByte(), buf.readUnsignedByte(), buf.readUnsignedByte());
+                        position.setFixTime(dateBuilder.getDate());
+                        position.setLatitude(buf.readInt() / 600000.0);
+                        position.setLongitude(buf.readInt() / 600000.0);
+                        position.setSpeed(buf.readUnsignedShort());
+                        position.setCourse(buf.readUnsignedShort() * 0.1);
+                        position.set(Position.KEY_ODOMETER, UnitsConverter.metersFromFeet(buf.readUnsignedInt()));
+                        position.setAltitude(buf.readInt() * 0.1);
+                    }
+
+                    buf.readerIndex(endIndex);
 
                 }
 
