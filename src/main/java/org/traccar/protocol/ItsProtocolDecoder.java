@@ -229,7 +229,7 @@ public class ItsProtocolDecoder extends BaseProtocolDecoder {
                 int cid = Integer.parseInt(cells[4], 16);
                 Network network = new Network(CellTower.from(mcc, mnc, lac, cid, Integer.parseInt(cells[0])));
                 if (cells.length > 5 && !cells[5].startsWith("(")) {
-                    for (int i = 0; i < 4; i++) {
+                    for (int i = 0; i <= 4; i++) {
                         lac = Integer.parseInt(cells[5 + 3 * i + 1], 16);
                         cid = Integer.parseInt(cells[5 + 3 * i + 2], 16);
                         if (lac > 0 && cid > 0) {
