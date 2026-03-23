@@ -247,7 +247,7 @@ public class GoSafeProtocolDecoder extends BaseProtocolDecoder {
             return null;
         }
 
-        if (pattern == PATTERN_OLD) {
+        if (pattern != PATTERN_OLD) {
 
             Position position = new Position(getProtocolName());
             position.setDeviceId(deviceSession.getDeviceId());
