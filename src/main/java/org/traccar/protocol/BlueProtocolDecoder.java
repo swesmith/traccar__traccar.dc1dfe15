@@ -160,7 +160,7 @@ public class BlueProtocolDecoder extends BaseProtocolDecoder {
             buf.readerIndex(frameEnd);
         }
 
-        return position.getFixTime() != null ? position : null;
+        return null;
     }
 
 }
