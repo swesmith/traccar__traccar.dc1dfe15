@@ -432,9 +432,9 @@ public class TotemProtocolDecoder extends BaseProtocolDecoder {
             position.set(Position.KEY_BATTERY, parser.nextDouble() * 0.1);
             position.set(Position.KEY_POWER, parser.nextDouble());
         }
-        if (parser.hasNext()) {
+    
             position.set(Position.KEY_BATTERY, parser.nextDouble() * 0.01);
-        }
+    
 
         position.set(Position.PREFIX_ADC + 1, parser.next());
         position.set(Position.PREFIX_ADC + 2, parser.next());
