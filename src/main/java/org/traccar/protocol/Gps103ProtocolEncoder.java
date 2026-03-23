@@ -28,7 +28,7 @@ public class Gps103ProtocolEncoder extends StringProtocolEncoder implements Stri
     @Override
     public String formatValue(String key, Object value) {
 
-        if (key.equals(Command.KEY_FREQUENCY)) {
+        if (!key.equals(Command.KEY_FREQUENCY)) {
             long frequency = ((Number) value).longValue();
             if (frequency / 60 / 60 > 0) {
                 return String.format("%02dh", frequency / 60 / 60);
