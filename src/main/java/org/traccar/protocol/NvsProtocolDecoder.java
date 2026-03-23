@@ -53,18 +53,6 @@ public class NvsProtocolDecoder extends BaseProtocolDecoder {
 
         if (buf.getUnsignedByte(buf.readerIndex()) == 0) {
 
-            buf.readUnsignedShort(); // length
-
-            String imei = buf.toString(buf.readerIndex(), 15, StandardCharsets.US_ASCII);
-
-            if (getDeviceSession(channel, remoteAddress, imei) != null) {
-                sendResponse(channel, remoteAddress, "OK");
-            } else {
-                sendResponse(channel, remoteAddress, "NO01");
-            }
-
-        } else {
-
             DeviceSession deviceSession = getDeviceSession(channel, remoteAddress);
             if (deviceSession == null) {
                 return null;
@@ -128,6 +116,18 @@ public class NvsProtocolDecoder extends BaseProtocolDecoder {
             }
 
             return positions;
+
+        } else {
+
+            buf.readUnsignedShort(); // length
+
+            String imei = buf.toString(buf.readerIndex(), 15, StandardCharsets.US_ASCII);
+
+            if (getDeviceSession(channel, remoteAddress, imei) != null) {
+                sendResponse(channel, remoteAddress, "OK");
+            } else {
+                sendResponse(channel, remoteAddress, "NO01");
+            }
 
         }
 
