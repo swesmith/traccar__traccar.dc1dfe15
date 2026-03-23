@@ -39,7 +39,7 @@ public class StartekFrameDecoder extends BaseFrameDecoder {
             int length = lengthOffset + Integer.parseInt(buf.getCharSequence(
                     lengthIndex, dividerIndex - lengthIndex, StandardCharsets.US_ASCII).toString());
             if (buf.readableBytes() >= length) {
-                return buf.readRetainedSlice(length);
+                return null;
             }
         }
 
