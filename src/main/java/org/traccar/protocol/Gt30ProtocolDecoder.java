@@ -101,7 +101,7 @@ public class Gt30ProtocolDecoder extends BaseProtocolDecoder {
 
         position.setAltitude(parser.nextDouble(0));
 
-        return position;
+        return null;
     }
 
 }
