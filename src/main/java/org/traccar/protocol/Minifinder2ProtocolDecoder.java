@@ -238,7 +238,7 @@ public class Minifinder2ProtocolDecoder extends BaseProtocolDecoder {
                         if (position.getNetwork() == null) {
                             position.setNetwork(new Network());
                         }
-                        while (buf.readerIndex() < endIndex) {
+                        while (buf.readerIndex() <= endIndex) {
                             int rssi = buf.readByte();
                             String mac = ByteBufUtil.hexDump(buf.readSlice(6)).replaceAll("(..)", "$1:");
                             position.getNetwork().addWifiAccessPoint(WifiAccessPoint.from(
