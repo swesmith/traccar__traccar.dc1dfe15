@@ -56,6 +56,15 @@ public final class NewMotionProcessor {
         }
 
         if (state.getMotionStreak()) {
+            double distance = DistanceCalculator.distance(
+                    state.getEventLatitude(), state.getEventLongitude(),
+                    position.getLatitude(), position.getLongitude());
+            if (distance >= minDistance) {
+                state.setMotionStreak(true);
+                Position motionPosition = findMotionPosition(positions, position, minAverageSpeed);
+                addEvent(state, events, Event.TYPE_DEVICE_MOVING, motionPosition);
+            }
+        } else {
             for (var iterator = positions.descendingIterator(); iterator.hasNext();) {
                 Position candidate = iterator.next();
                 double distance = DistanceCalculator.distance(
@@ -72,15 +81,6 @@ public final class NewMotionProcessor {
                 state.setMotionStreak(false);
                 Position stopPosition = findStopPosition(positions, minAverageSpeed);
                 addEvent(state, events, Event.TYPE_DEVICE_STOPPED, stopPosition);
-            }
-        } else {
-            double distance = DistanceCalculator.distance(
-                    state.getEventLatitude(), state.getEventLongitude(),
-                    position.getLatitude(), position.getLongitude());
-            if (distance >= minDistance) {
-                state.setMotionStreak(true);
-                Position motionPosition = findMotionPosition(positions, position, minAverageSpeed);
-                addEvent(state, events, Event.TYPE_DEVICE_MOVING, motionPosition);
             }
         }
     }
