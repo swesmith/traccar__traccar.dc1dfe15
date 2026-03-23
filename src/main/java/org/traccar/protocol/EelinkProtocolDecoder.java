@@ -169,14 +169,14 @@ public class EelinkProtocolDecoder extends BaseProtocolDecoder {
         int flags = buf.readUnsignedByte();
 
         if (BitUtil.check(flags, 0)) {
+            getLastLocation(position, position.getDeviceTime());
+        } else {
             position.setLatitude(buf.readInt() / 1800000.0);
             position.setLongitude(buf.readInt() / 1800000.0);
             position.setAltitude(buf.readShort());
             position.setSpeed(UnitsConverter.knotsFromKph(buf.readUnsignedShort()));
             position.setCourse(buf.readUnsignedShort());
             position.set(Position.KEY_SATELLITES, buf.readUnsignedByte());
-        } else {
-            getLastLocation(position, position.getDeviceTime());
         }
 
         Network network = new Network();
