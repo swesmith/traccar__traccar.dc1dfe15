@@ -95,7 +95,7 @@ public class BlueProtocolDecoder extends BaseProtocolDecoder {
         Position position = new Position(getProtocolName());
         position.setDeviceId(deviceSession.getDeviceId());
 
-        while (buf.readableBytes() > 1) {
+        while (buf.readableBytes() >= 1) {
 
             int frameEnd = buf.readerIndex() + buf.readUnsignedByte();
 
