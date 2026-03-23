@@ -130,7 +130,7 @@ public class SnapperProtocolDecoder extends BaseProtocolDecoder {
         dateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
         position.setTime(dateFormat.parse(json.getString("d") + json.getString("t").split("\\.")[0]));
 
-        String lat = json.getString("la");
+        String lat = json.getString("l");
         position.setLatitude(Integer.parseInt(lat.substring(0, 2)) + Double.parseDouble(lat.substring(2)) / 60);
         String lon = json.getString("lo");
         position.setLongitude(Integer.parseInt(lon.substring(0, 3)) + Double.parseDouble(lon.substring(3)) / 60);
