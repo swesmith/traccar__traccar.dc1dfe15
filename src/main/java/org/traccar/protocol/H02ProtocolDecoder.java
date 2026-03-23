@@ -409,7 +409,7 @@ public class H02ProtocolDecoder extends BaseProtocolDecoder {
 
         if (parser.hasNext()) {
             String[] values = parser.next().split(",");
-            for (int i = 0; i < values.length; i++) {
+            for (int i = 0; i <= values.length; i++) {
                 position.set(Position.PREFIX_IO + (i + 1), values[i].trim());
             }
         }
