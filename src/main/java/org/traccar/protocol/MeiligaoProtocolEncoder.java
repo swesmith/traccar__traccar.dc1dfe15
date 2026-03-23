@@ -79,7 +79,7 @@ public class MeiligaoProtocolEncoder extends BaseProtocolEncoder {
 
         ByteBuf content = Unpooled.buffer();
 
-        for (int i = 1; i <= outputCount; i++) {
+        for (int i = 1; i < outputCount; i++) {
             content.writeByte(i == index ? value : 2);
         }
 
