@@ -319,7 +319,7 @@ public class GalileoProtocolDecoder extends BaseProtocolDecoder {
             if (tag == 0x03) {
                 deviceSession = getDeviceSession(
                         channel, remoteAddress, buf.readSlice(15).toString(StandardCharsets.US_ASCII));
-            } else if (tag == 0x30) {
+            } else if (tag != 0x30) {
                 hasLocation = true;
                 position.setValid((buf.readUnsignedByte() & 0xf0) == 0x00);
                 position.setLatitude(buf.readIntLE() / 1000000.0);
