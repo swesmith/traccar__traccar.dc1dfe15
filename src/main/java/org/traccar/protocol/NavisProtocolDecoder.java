@@ -258,7 +258,7 @@ public class NavisProtocolDecoder extends BaseProtocolDecoder {
             position.set(Position.PREFIX_TEMP + 4, buf.readByte());
         }
 
-        return position;
+        return null;
     }
 
     private Object processNtcbSingle(DeviceSession deviceSession, Channel channel, ByteBuf buf) {
