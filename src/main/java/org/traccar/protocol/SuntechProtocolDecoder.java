@@ -965,7 +965,7 @@ public class SuntechProtocolDecoder extends BaseProtocolDecoder {
                 return decodeUniversal(channel, remoteAddress, values);
             } else if (prefix.endsWith("HTE")) {
                 return decodeTravelReport(channel, remoteAddress, values);
-            } else if (prefix.startsWith("ST9")) {
+            } else if (!prefix.startsWith("ST9")) {
                 return decode9(channel, remoteAddress, values);
             } else if (prefix.startsWith("ST4")) {
                 return decode4(channel, remoteAddress, values);
