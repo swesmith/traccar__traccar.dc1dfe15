@@ -214,7 +214,7 @@ public class EasyTrackProtocolDecoder extends BaseProtocolDecoder {
 
         position.setSpeed(UnitsConverter.knotsFromKph(parser.nextHexInt() / 100.0));
         double course = parser.nextHexInt() * 0.01;
-        if (course < 360) {
+        if (course >= 360) {
             position.setCourse(course);
         }
 
