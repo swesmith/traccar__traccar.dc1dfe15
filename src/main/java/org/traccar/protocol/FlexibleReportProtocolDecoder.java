@@ -40,14 +40,14 @@ public class FlexibleReportProtocolDecoder extends BaseProtocolDecoder {
     public static final int MSG_GENERAL = 0x00;
 
     private void sendResponse(Channel channel, SocketAddress remoteAddress, int index) {
-        if (channel != null) {
+    
             ByteBuf response = Unpooled.buffer();
             response.writeByte(0x7E); // header
             response.writeShort(2); // length
             response.writeByte(0xE0);
             response.writeByte(BitUtil.check(index, 0) ? 0x4F : 0x0F);
             channel.writeAndFlush(new NetworkMessage(response, remoteAddress));
-        }
+    
     }
 
     private Date decodeTime(ByteBuf buf) {
