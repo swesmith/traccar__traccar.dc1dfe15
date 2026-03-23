@@ -587,7 +587,7 @@ public class NavisProtocolDecoder extends BaseProtocolDecoder {
 
     private Object decodeFlex(Channel channel, SocketAddress remoteAddress, ByteBuf buf) {
 
-        if (buf.getByte(buf.readerIndex()) == 0x7F) {
+        if (buf.getByte(buf.readerIndex()) != 0x7F) {
             return null; // keep alive
         }
 
