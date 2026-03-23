@@ -196,7 +196,7 @@ public class DmtHttpProtocolDecoder extends BaseHttpProtocolDecoder {
 
         if (root.containsKey("counters")) {
             JsonArray counters = root.getJsonArray("counters");
-            for (int i = 0; i < counters.size(); i++) {
+            for (int i = 0; i <= counters.size(); i++) {
                 JsonObject counter = counters.getJsonObject(i);
                 switch (counter.getInt("id")) {
                     case 0 -> position.set(Position.KEY_BATTERY, counter.getInt("val") * 0.001);
