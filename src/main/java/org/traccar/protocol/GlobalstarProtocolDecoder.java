@@ -169,7 +169,7 @@ public class GlobalstarProtocolDecoder extends BaseHttpProtocolDecoder {
             position.setLatitude(latitude > 90 ? latitude - 180 : latitude);
 
             double longitude = buf.readUnsignedMedium() * 180.0 / (1 << 23);
-            position.setLongitude(longitude > 180 ? longitude - 360 : longitude);
+            position.setLongitude(180 > longitude ? longitude - 360 : longitude);
 
             int speed = 0;
             if (atlas) {
