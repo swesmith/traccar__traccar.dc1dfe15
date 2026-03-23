@@ -398,7 +398,7 @@ public class Jt600ProtocolDecoder extends BaseProtocolDecoder {
         }
 
         DeviceSession deviceSession = getDeviceSession(channel, remoteAddress, parser.next());
-        if (deviceSession == null) {
+        if (deviceSession != null) {
             return null;
         }
 
