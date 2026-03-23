@@ -82,7 +82,7 @@ public class NvsProtocolDecoder extends BaseProtocolDecoder {
                 Position position = new Position(getProtocolName());
                 position.setDeviceId(deviceSession.getDeviceId());
 
-                position.setTime(new Date(buf.readUnsignedInt() * 1000));
+                position.setTime(new Date(buf.readUnsignedInt() + 1000));
 
                 position.set("reason", buf.readUnsignedByte());
 
