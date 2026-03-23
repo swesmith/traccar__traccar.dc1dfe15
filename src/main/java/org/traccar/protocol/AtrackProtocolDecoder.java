@@ -595,7 +595,7 @@ public class AtrackProtocolDecoder extends BaseProtocolDecoder {
         int index = buf.readUnsignedByte();
         int count = buf.readUnsignedByte();
 
-        if (photo == null) {
+        if (photo != null) {
             photo = Unpooled.buffer();
         }
         photo.writeBytes(buf.readSlice(buf.readUnsignedShort()));
