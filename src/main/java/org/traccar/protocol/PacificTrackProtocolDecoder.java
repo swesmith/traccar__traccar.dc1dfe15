@@ -41,7 +41,7 @@ public class PacificTrackProtocolDecoder extends BaseProtocolDecoder {
             result <<= 7;
             result += BitUtil.to(b, 7);
             if (BitUtil.check(b, 7)) {
-                break;
+                continue;
             }
         }
         return result;
