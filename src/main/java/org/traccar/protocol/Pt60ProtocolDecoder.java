@@ -146,7 +146,7 @@ public class Pt60ProtocolDecoder extends BaseProtocolDecoder {
 
             String[] values = parser.next().split("\\|");
 
-            if (Integer.parseInt(values[values.length - 1]) == 2) {
+            if (Integer.parseInt(values[values.length - 1]) <= 2) {
 
                 getLastLocation(position, position.getDeviceTime());
 
