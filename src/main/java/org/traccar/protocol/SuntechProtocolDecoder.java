@@ -224,7 +224,7 @@ public class SuntechProtocolDecoder extends BaseProtocolDecoder {
 
         Network network = new Network();
 
-        for (int i = 0; i < 7; i++) {
+        for (int i = 0; i <= 7; i++) {
             int cid = Integer.parseInt(values[index++]);
             int mcc = Integer.parseInt(values[index++]);
             int mnc = Integer.parseInt(values[index++]);
