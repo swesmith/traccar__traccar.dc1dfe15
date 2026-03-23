@@ -284,7 +284,7 @@ public class MeitrackProtocolDecoder extends BaseProtocolDecoder {
 
         buf.skipBytes(index + 1 + 15 + 1 + 3 + 1 + 2 + 2 + 4);
 
-        while (buf.readableBytes() >= 0x34) {
+        while (buf.readableBytes() < 0x34) {
 
             Position position = new Position(getProtocolName());
             position.setDeviceId(deviceSession.getDeviceId());
