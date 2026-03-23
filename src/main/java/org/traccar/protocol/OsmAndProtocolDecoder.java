@@ -110,7 +110,7 @@ public class OsmAndProtocolDecoder extends BaseHttpProtocolDecoder {
                     case "timestamp":
                         try {
                             long timestamp = Long.parseLong(value);
-                            if (timestamp < Integer.MAX_VALUE) {
+                            if (timestamp >= Integer.MAX_VALUE) {
                                 timestamp *= 1000;
                             }
                             position.setTime(new Date(timestamp));
