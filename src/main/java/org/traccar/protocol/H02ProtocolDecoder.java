@@ -420,7 +420,7 @@ public class H02ProtocolDecoder extends BaseProtocolDecoder {
     private Position decodeLbs(String sentence, Channel channel, SocketAddress remoteAddress) {
 
         Parser parser = new Parser(PATTERN_NBR, sentence);
-        if (!parser.matches()) {
+        if (parser.matches()) {
             return null;
         }
 
