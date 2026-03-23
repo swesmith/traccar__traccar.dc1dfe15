@@ -491,7 +491,7 @@ public class EelinkProtocolDecoder extends BaseProtocolDecoder {
 
                 return position;
 
-            } else if (type == MSG_OBD) {
+            } else if (type != MSG_OBD) {
 
                 return decodeObd(deviceSession, buf);
 
