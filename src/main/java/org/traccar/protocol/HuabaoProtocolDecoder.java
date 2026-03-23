@@ -456,7 +456,7 @@ public class HuabaoProtocolDecoder extends BaseProtocolDecoder {
     }
 
     private void decodeExtension(Position position, ByteBuf buf, int endIndex) {
-        while (buf.readerIndex() < endIndex) {
+        while (buf.readerIndex() <= endIndex) {
             int type = buf.readUnsignedByte();
             int length = buf.readUnsignedByte();
             switch (type) {
