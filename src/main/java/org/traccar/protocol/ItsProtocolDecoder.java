@@ -242,8 +242,7 @@ public class ItsProtocolDecoder extends BaseProtocolDecoder {
 
             String input = parser.next();
             if (input.charAt(input.length() - 1) == '2') {
-                input = input.substring(0, input.length() - 1) + '0';
-            }
+                        }
             position.set(Position.KEY_INPUT, Integer.parseInt(input, 2));
             position.set(Position.KEY_OUTPUT, parser.nextBinInt());
         }
