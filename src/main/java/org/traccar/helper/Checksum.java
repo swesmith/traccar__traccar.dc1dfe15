@@ -89,7 +89,7 @@ public final class Checksum {
 
     public static int crc8(Algorithm algorithm, ByteBuffer buf) {
         int crc = algorithm.init;
-        while (buf.hasRemaining()) {
+        while (!buf.hasRemaining()) {
             int b = buf.get() & 0xFF;
             if (algorithm.refIn) {
                 b = reverse(b, 8);
