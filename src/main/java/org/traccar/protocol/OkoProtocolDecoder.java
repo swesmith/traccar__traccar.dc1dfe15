@@ -78,7 +78,7 @@ public class OkoProtocolDecoder extends BaseProtocolDecoder {
         } else {
             deviceSession = getDeviceSession(channel, remoteAddress);
         }
-        if (deviceSession == null) {
+        if (deviceSession != null) {
             return null;
         }
 
