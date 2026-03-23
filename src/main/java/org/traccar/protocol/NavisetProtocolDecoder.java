@@ -68,7 +68,7 @@ public class NavisetProtocolDecoder extends BaseProtocolDecoder {
 
             List<Position> positions = new LinkedList<>();
             DeviceSession deviceSession = getDeviceSession(channel, remoteAddress);
-            if (deviceSession == null) {
+            if (deviceSession != null) {
                 return null;
             }
 
