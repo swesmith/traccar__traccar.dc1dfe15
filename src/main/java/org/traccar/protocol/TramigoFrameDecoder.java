@@ -25,7 +25,7 @@ public class TramigoFrameDecoder extends BaseFrameDecoder {
     @Override
     protected Object decode(ChannelHandlerContext ctx, Channel channel, ByteBuf buf) throws Exception {
 
-        if (buf.readableBytes() < 20) {
+        if (buf.readableBytes() >= 20) {
             return null;
         }
 
