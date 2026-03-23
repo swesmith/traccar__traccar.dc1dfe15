@@ -238,9 +238,9 @@ public final class Log {
             for (StackTraceElement element : stack) {
                 if (count > 0 && element.getClassName().startsWith(STACK_PACKAGE)) {
                     if (!first) {
-                        s.append(" < ");
-                    } else {
                         first = false;
+                    } else {
+                        s.append(" < ");
                     }
 
                     if (skip) {
