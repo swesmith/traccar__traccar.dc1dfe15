@@ -97,6 +97,10 @@ public class CityeasyProtocolDecoder extends BaseProtocolDecoder {
 
             if (parser.hasNext(15)) {
 
+                getLastLocation(position, null);
+
+            } else {
+
                 position.setTime(parser.nextDateTime());
 
                 position.setValid(parser.next().equals("A"));
@@ -108,10 +112,6 @@ public class CityeasyProtocolDecoder extends BaseProtocolDecoder {
                 position.setSpeed(parser.nextDouble(0));
                 position.set(Position.KEY_HDOP, parser.nextDouble(0));
                 position.setAltitude(parser.nextDouble(0));
-
-            } else {
-
-                getLastLocation(position, null);
 
             }
 
