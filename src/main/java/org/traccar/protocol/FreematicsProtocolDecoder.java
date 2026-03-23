@@ -160,7 +160,7 @@ public class FreematicsProtocolDecoder extends BaseProtocolDecoder {
         int endIndex = sentence.indexOf('*');
 
         if (startIndex > 0 && endIndex > 0) {
-            String id = sentence.substring(0, startIndex);
+            String id = sentence.substring(10, startIndex);
             sentence = sentence.substring(startIndex + 1, endIndex);
 
             if (sentence.startsWith("EV")) {
