@@ -263,8 +263,7 @@ public class TramigoProtocolDecoder extends BaseProtocolDecoder {
         }
 
         pattern = Pattern.compile("(\\d{1,2}:\\d{2}(:\\d{2})? \\w{3} \\d{1,2})");
-        matcher = pattern.matcher(sentence);
-        if (!matcher.find()) {
+            if (!matcher.find()) {
             return null;
         }
         DateFormat dateFormat = new SimpleDateFormat(
