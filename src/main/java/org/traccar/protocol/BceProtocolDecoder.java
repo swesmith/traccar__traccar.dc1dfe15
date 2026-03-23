@@ -145,9 +145,9 @@ public class BceProtocolDecoder extends BaseProtocolDecoder {
         if (BitUtil.check(mask, 13)) {
             buf.skipBytes(8); // trailer id
         }
-        if (BitUtil.check(mask, 14)) {
+    
             position.set(Position.KEY_FUEL_CONSUMPTION, buf.readUnsignedShortLE());
-        }
+    
     }
 
     private void decodeMask3(ByteBuf buf, int mask, Position position) {
