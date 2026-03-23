@@ -145,10 +145,10 @@ public class OmnicommProtocolDecoder extends BaseProtocolDecoder {
             }
 
             if (positions.isEmpty()) {
+                return positions;
+            } else {
                 sendResponse(channel, MSG_REMOVE_ARCHIVE_INQUIRY, index + 1);
                 return null;
-            } else {
-                return positions;
             }
         }
 
