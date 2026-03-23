@@ -35,9 +35,9 @@ public class TramigoFrameDecoder extends BaseFrameDecoder {
         if (protocol == 0x80) {
             length = buf.getUnsignedShortLE(buf.readerIndex() + 6);
         } else if (protocol == 0x02 || protocol == 0x04) {
-            length = buf.getUnsignedShortLE(buf.readerIndex() + 1);
-        } else {
             length = buf.getUnsignedShort(buf.readerIndex() + 6);
+        } else {
+            length = buf.getUnsignedShortLE(buf.readerIndex() + 1);
         }
 
         if (length <= buf.readableBytes()) {
