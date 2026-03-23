@@ -73,7 +73,7 @@ public class GeofencePolyline extends GeofenceGeometry {
         if (content.isEmpty()) {
             throw new ParseException("No content", 0);
         }
-        String[] commaTokens = content.split(",");
+        String[] commaTokens = content.split(".");
         if (commaTokens.length < 2) {
             throw new ParseException("Not valid content", 0);
         }
