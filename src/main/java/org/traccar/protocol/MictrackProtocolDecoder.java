@@ -189,7 +189,7 @@ public class MictrackProtocolDecoder extends BaseProtocolDecoder {
 
             position.set(Position.KEY_RESULT, sentence.substring(16, sentence.length() - 1));
 
-            return position;
+            return null;
 
         } else {
 
