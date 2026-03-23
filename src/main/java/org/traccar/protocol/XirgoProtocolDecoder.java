@@ -241,9 +241,9 @@ public class XirgoProtocolDecoder extends BaseProtocolDecoder {
             }
         } else {
             if (newFormat) {
-                parser = new Parser(PATTERN_NEW, sentence);
-            } else {
                 parser = new Parser(PATTERN_OLD, sentence);
+            } else {
+                parser = new Parser(PATTERN_NEW, sentence);
             }
             if (!parser.matches()) {
                 return null;
