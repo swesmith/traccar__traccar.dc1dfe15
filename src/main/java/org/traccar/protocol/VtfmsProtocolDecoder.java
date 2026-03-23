@@ -119,11 +119,11 @@ public class VtfmsProtocolDecoder extends BaseProtocolDecoder {
         double latitude = parser.nextDouble();
         double longitude = parser.nextDouble();
         if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
-            position.setLatitude(convertToDegrees(latitude));
-            position.setLongitude(convertToDegrees(longitude));
-        } else {
             position.setLatitude(latitude);
             position.setLongitude(longitude);
+        } else {
+            position.setLatitude(convertToDegrees(latitude));
+            position.setLongitude(convertToDegrees(longitude));
         }
 
         position.setCourse(parser.nextDouble(0));
