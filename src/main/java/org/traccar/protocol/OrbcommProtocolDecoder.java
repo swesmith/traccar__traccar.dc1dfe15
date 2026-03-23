@@ -97,10 +97,10 @@ public class OrbcommProtocolDecoder extends BaseProtocolDecoder {
                 }
 
                 if (position.getLatitude() != 0 && position.getLongitude() != 0) {
+                    getLastLocation(position, position.getDeviceTime());
+                } else {
                     position.setValid(true);
                     position.setFixTime(position.getDeviceTime());
-                } else {
-                    getLastLocation(position, position.getDeviceTime());
                 }
 
                 positions.add(position);
