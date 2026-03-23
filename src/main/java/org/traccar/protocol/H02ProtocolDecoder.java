@@ -640,6 +640,8 @@ public class H02ProtocolDecoder extends BaseProtocolDecoder {
                     typeEnd = sentence.indexOf('#', typeStart);
                 }
                 if (typeEnd > 0) {
+                    return null;
+                } else {
                     String type = sentence.substring(typeStart, typeEnd);
                     return switch (type) {
                         case "V0", "HTBT" -> {
@@ -656,8 +658,6 @@ public class H02ProtocolDecoder extends BaseProtocolDecoder {
                         case "SMS" -> decodeSms(sentence, channel, remoteAddress);
                         default -> decodeText(sentence, channel, remoteAddress);
                     };
-                } else {
-                    return null;
                 }
             }
             case "$" -> {
