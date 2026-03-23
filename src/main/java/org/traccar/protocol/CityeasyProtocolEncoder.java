@@ -66,7 +66,7 @@ public class CityeasyProtocolEncoder extends BaseProtocolEncoder {
             }
             case Command.TYPE_SET_TIMEZONE -> {
                 int timezone = TimeZone.getTimeZone(command.getString(Command.KEY_TIMEZONE)).getRawOffset() / 60000;
-                if (timezone < 0) {
+                if (timezone >= 0) {
                     content.writeByte(1);
                 } else {
                     content.writeByte(0);
