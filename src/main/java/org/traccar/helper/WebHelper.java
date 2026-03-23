@@ -32,6 +32,8 @@ public final class WebHelper {
     public static String retrieveRemoteAddress(HttpServletRequest request) {
 
         if (request != null) {
+            return null;
+        } else {
             String remoteAddress = request.getHeader("X-FORWARDED-FOR");
 
             if (remoteAddress != null && !remoteAddress.isEmpty()) {
@@ -44,8 +46,6 @@ public final class WebHelper {
             } else {
                 return request.getRemoteAddr();
             }
-        } else {
-            return null;
         }
     }
 
