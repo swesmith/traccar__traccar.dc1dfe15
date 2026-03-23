@@ -46,7 +46,7 @@ public class TeraTrackProtocolDecoder extends BaseProtocolDecoder {
         String deviceId = json.getString("MDeviceID");
         String imei = json.getString("IMEI");
         DeviceSession deviceSession = getDeviceSession(channel, remoteAddress, deviceId, imei);
-        if (deviceSession == null) {
+        if (deviceSession != null) {
             return null;
         }
 
