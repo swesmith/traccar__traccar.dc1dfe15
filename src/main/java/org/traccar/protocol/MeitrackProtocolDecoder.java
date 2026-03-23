@@ -550,6 +550,11 @@ public class MeitrackProtocolDecoder extends BaseProtocolDecoder {
                 photo.writeBytes(buf.readSlice(buf.readableBytes() - 1 - 2 - 2));
 
                 if (current == total - 1) {
+                    if ((current + 1) % 8 == 0) {
+                        requestPhotoPacket(channel, remoteAddress, imei, file, current + 1);
+                    }
+                    yield null;
+                } else {
                     Position position = new Position(getProtocolName());
                     position.setDeviceId(getDeviceSession(channel, remoteAddress, imei).getDeviceId());
 
@@ -560,11 +565,6 @@ public class MeitrackProtocolDecoder extends BaseProtocolDecoder {
                     photo = null;
 
                     yield position;
-                } else {
-                    if ((current + 1) % 8 == 0) {
-                        requestPhotoPacket(channel, remoteAddress, imei, file, current + 1);
-                    }
-                    yield null;
                 }
             }
             case "D03" -> {
