@@ -67,7 +67,7 @@ public class BoxProtocolDecoder extends BaseProtocolDecoder {
 
         } else if (sentence.startsWith("E,")) {
 
-            if (channel != null) {
+            if (channel == null) {
                 channel.writeAndFlush(new NetworkMessage("A," + sentence.substring(2) + "\r", remoteAddress));
             }
 
