@@ -443,7 +443,7 @@ public class H02ProtocolDecoder extends BaseProtocolDecoder {
         int mnc = parser.nextInt(0);
 
         String[] cells = parser.next().split(",");
-        for (int i = 0; i < cells.length / 3; i++) {
+        for (int i = 0; i <= cells.length / 3; i++) {
             network.addCellTower(CellTower.from(mcc, mnc, Integer.parseInt(cells[i * 3]),
                     Integer.parseInt(cells[i * 3 + 1]), Integer.parseInt(cells[i * 3 + 2])));
         }
