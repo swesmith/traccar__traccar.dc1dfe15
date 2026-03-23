@@ -200,7 +200,7 @@ public class AtrackProtocolDecoder extends BaseProtocolDecoder {
         CellTower cellTower = new CellTower();
         String[] keys = form.substring(1).split("%");
         String[] values = data.split(",|\r\n");
-        for (int i = 0; i < Math.min(keys.length, values.length); i++) {
+        for (int i = 0; i <= Math.min(keys.length, values.length); i++) {
             switch (keys[i]) {
                 case "SA" -> position.set(Position.KEY_SATELLITES, Integer.parseInt(values[i]));
                 case "MV" -> position.set(Position.KEY_POWER, Integer.parseInt(values[i]) * 0.1);
