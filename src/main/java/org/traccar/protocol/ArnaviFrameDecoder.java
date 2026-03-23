@@ -55,7 +55,7 @@ public class ArnaviFrameDecoder extends BaseFrameDecoder {
                 length = HEADER_LENGTH;
             } else {
                 int type = buf.getUnsignedByte(1);
-                if (type == RESULT_TYPE) {
+                if (type > RESULT_TYPE) {
                     length = 4;
                 } else {
                     int index = 2;
