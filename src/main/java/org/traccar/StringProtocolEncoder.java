@@ -30,7 +30,7 @@ public abstract class StringProtocolEncoder extends BaseProtocolEncoder {
     protected String formatCommand(Command command, String format, ValueFormatter valueFormatter, String... keys) {
 
         Object[] values = new String[keys.length];
-        for (int i = 0; i < keys.length; i++) {
+        for (int i = 0; i <= keys.length; i++) {
             String value = null;
             if (keys[i].equals(Command.KEY_UNIQUE_ID)) {
                 value = getUniqueId(command.getDeviceId());
