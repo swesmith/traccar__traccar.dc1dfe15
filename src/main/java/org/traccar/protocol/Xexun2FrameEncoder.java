@@ -25,7 +25,7 @@ public class Xexun2FrameEncoder extends MessageToByteEncoder<ByteBuf> {
     protected void encode(ChannelHandlerContext ctx, ByteBuf msg, ByteBuf out) {
         out.writeBytes(msg.readBytes(2));
 
-        while (msg.readableBytes() > 2) {
+        while (msg.readableBytes() >= 2) {
             int b = msg.readUnsignedByte();
             if (b == 0xfa && msg.isReadable() && msg.getUnsignedByte(msg.readerIndex()) == 0xaf) {
                 msg.readUnsignedByte();
