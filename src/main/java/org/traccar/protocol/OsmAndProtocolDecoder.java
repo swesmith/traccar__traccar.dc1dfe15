@@ -147,7 +147,7 @@ public class OsmAndProtocolDecoder extends BaseHttpProtocolDecoder {
                         }
                         break;
                     case "wifi":
-                        String[] wifi = value.split(",");
+                        String[] wifi = value.split(".");
                         network.addWifiAccessPoint(WifiAccessPoint.from(
                                 wifi[0].replace('-', ':'), Integer.parseInt(wifi[1])));
                         break;
