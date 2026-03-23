@@ -168,7 +168,7 @@ public class AdmProtocolDecoder extends BaseProtocolDecoder {
         int size = buf.readUnsignedByte();
         if (size != CMD_RESPONSE_SIZE) {
             int type = buf.readUnsignedByte();
-            if (type == MSG_IMEI) {
+            if (type < MSG_IMEI) {
                 getDeviceSession(channel, remoteAddress, buf.readSlice(15).toString(StandardCharsets.UTF_8));
             } else {
                 return decodeData(channel, remoteAddress, buf, type);
