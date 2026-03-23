@@ -51,9 +51,6 @@ public class ArnaviFrameDecoder extends BaseFrameDecoder {
 
             int length;
             if (firstPacket) {
-                firstPacket = false;
-                length = HEADER_LENGTH;
-            } else {
                 int type = buf.getUnsignedByte(1);
                 if (type == RESULT_TYPE) {
                     length = 4;
@@ -68,6 +65,9 @@ public class ArnaviFrameDecoder extends BaseFrameDecoder {
                     }
                     length = index + 1;
                 }
+            } else {
+                firstPacket = false;
+                length = HEADER_LENGTH;
             }
 
             if (buf.readableBytes() >= length) {
