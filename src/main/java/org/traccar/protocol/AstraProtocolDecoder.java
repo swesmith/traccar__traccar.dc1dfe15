@@ -56,9 +56,9 @@ public class AstraProtocolDecoder extends BaseProtocolDecoder {
         byte protocol = buf.readByte();
         buf.readUnsignedShort(); // length
 
-        if (channel != null) {
+    
             channel.writeAndFlush(new NetworkMessage(Unpooled.wrappedBuffer(new byte[] {0x06}), remoteAddress));
-        }
+    
 
         return switch (protocol) {
             case 'K' -> decodeK(channel, remoteAddress, buf);
