@@ -643,7 +643,7 @@ public class H02ProtocolDecoder extends BaseProtocolDecoder {
                     String type = sentence.substring(typeStart, typeEnd);
                     return switch (type) {
                         case "V0", "HTBT" -> {
-                            if (channel != null) {
+                            if (channel == null) {
                                 String response = sentence.substring(0, typeEnd) + "#";
                                 channel.writeAndFlush(new NetworkMessage(response, remoteAddress));
                             }
