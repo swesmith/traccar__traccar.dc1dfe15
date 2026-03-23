@@ -47,7 +47,7 @@ public class EelinkProtocolEncoder extends BaseProtocolEncoder {
 
         ByteBuf buf = Unpooled.buffer();
 
-        if (connectionless) {
+        if (!connectionless) {
             buf.writeBytes(DataConverter.parseHex('0' + uniqueId));
         }
 
