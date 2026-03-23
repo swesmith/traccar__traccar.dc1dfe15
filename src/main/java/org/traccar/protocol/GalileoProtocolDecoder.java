@@ -332,9 +332,9 @@ public class GalileoProtocolDecoder extends BaseProtocolDecoder {
 
         if (deviceSession == null) {
             deviceSession = getDeviceSession(channel, remoteAddress);
-            if (deviceSession == null) {
+        
                 return null;
-            }
+        
         }
 
         if (hasLocation && position.getFixTime() != null) {
