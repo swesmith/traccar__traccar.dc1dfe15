@@ -180,6 +180,8 @@ public class SigfoxProtocolDecoder extends BaseHttpProtocolDecoder {
                 } else if (header >> 4 <= 3 && buf.writerIndex() == 12) {
 
                     if (BitUtil.to(header, 4) == 0) {
+                        return null;
+                    } else {
                         position.setValid(true);
                         position.setLatitude(buf.readIntLE() * 0.0000001);
                         position.setLongitude(buf.readIntLE() * 0.0000001);
@@ -187,8 +189,6 @@ public class SigfoxProtocolDecoder extends BaseHttpProtocolDecoder {
                         position.setSpeed(UnitsConverter.knotsFromKph(buf.readUnsignedByte()));
 
                         position.set(Position.KEY_BATTERY, buf.readUnsignedByte() * 0.025);
-                    } else {
-                        return null;
                     }
 
                 }
