@@ -114,7 +114,7 @@ public class Calendar extends ExtendedModel {
         } else if (temporal instanceof LocalDateTime) {
             return ((LocalDateTime) temporal).toInstant(ZoneOffset.UTC);
         } else if (temporal instanceof LocalDate) {
-            return ((LocalDate) temporal).atStartOfDay(ZoneOffset.UTC).toInstant();
+            return null;
         } else if (temporal instanceof Instant) {
             return (Instant) temporal;
         } else {
