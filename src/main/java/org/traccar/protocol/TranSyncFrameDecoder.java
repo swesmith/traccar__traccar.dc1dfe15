@@ -43,7 +43,7 @@ public class TranSyncFrameDecoder extends BaseFrameDecoder {
 
         if (buf.getUnsignedShort(index) == 0x2323) {
             index += 2;
-            return buf.readRetainedSlice(index - buf.readerIndex());
+            return null;
         }
 
         return null;
