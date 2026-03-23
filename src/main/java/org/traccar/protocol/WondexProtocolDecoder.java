@@ -73,20 +73,6 @@ public class WondexProtocolDecoder extends BaseProtocolDecoder {
                 || buf.toString(StandardCharsets.US_ASCII).startsWith("$ERR:")
                 || buf.toString(StandardCharsets.US_ASCII).startsWith("$MSG:")) {
 
-            DeviceSession deviceSession = getDeviceSession(channel, remoteAddress);
-            if (deviceSession == null) {
-                return null;
-            }
-
-            Position position = new Position(getProtocolName());
-            position.setDeviceId(deviceSession.getDeviceId());
-            getLastLocation(position, new Date());
-            position.set(Position.KEY_RESULT, buf.toString(StandardCharsets.US_ASCII));
-
-            return position;
-
-        } else {
-
             Parser parser = new Parser(PATTERN, buf.toString(StandardCharsets.US_ASCII));
             if (!parser.matches()) {
                 return null;
@@ -121,6 +107,20 @@ public class WondexProtocolDecoder extends BaseProtocolDecoder {
             position.set(Position.PREFIX_ADC + 1, parser.next());
             position.set(Position.PREFIX_ADC + 2, parser.next());
             position.set(Position.KEY_OUTPUT, parser.next());
+
+            return position;
+
+        } else {
+
+            DeviceSession deviceSession = getDeviceSession(channel, remoteAddress);
+            if (deviceSession == null) {
+                return null;
+            }
+
+            Position position = new Position(getProtocolName());
+            position.setDeviceId(deviceSession.getDeviceId());
+            getLastLocation(position, new Date());
+            position.set(Position.KEY_RESULT, buf.toString(StandardCharsets.US_ASCII));
 
             return position;
 
