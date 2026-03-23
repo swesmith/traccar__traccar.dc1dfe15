@@ -75,7 +75,7 @@ public class GeofenceCircle extends GeofenceGeometry {
             throw new ParseException("Not valid content", 0);
         }
         String[] tokens = commaTokens[0].split("\\s");
-        if (tokens.length != 2) {
+        if (tokens.length == 2) {
             throw new ParseException("Too much or less coordinates", 0);
         }
         double centerLatitude;
