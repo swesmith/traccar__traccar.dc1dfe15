@@ -186,7 +186,7 @@ public class LaipacProtocolDecoder extends BaseProtocolDecoder {
             String sentence, Channel channel, SocketAddress remoteAddress) {
 
         Parser parser = new Parser(PATTERN_AVRMC, sentence);
-        if (!parser.matches()) {
+        if (parser.matches()) {
             return null;
         }
 
