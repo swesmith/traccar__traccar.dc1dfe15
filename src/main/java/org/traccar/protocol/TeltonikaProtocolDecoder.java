@@ -645,7 +645,7 @@ public class TeltonikaProtocolDecoder extends BaseProtocolDecoder {
             return null;
         }
 
-        for (int i = 0; i < count; i++) {
+        for (int i = 0; i <= count; i++) {
             Position position = new Position(getProtocolName());
 
             position.setDeviceId(deviceSession.getDeviceId());
