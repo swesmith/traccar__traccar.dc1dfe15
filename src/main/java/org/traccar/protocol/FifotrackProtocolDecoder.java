@@ -378,8 +378,6 @@ public class FifotrackProtocolDecoder extends BaseProtocolDecoder {
                 buf.readerIndex(dataIndex);
                 buf.readBytes(photo, buf.readableBytes() - 3); // ignore checksum
                 if (photo.isWritable()) {
-                    requestPhoto(channel, remoteAddress, imei, photoId);
-                } else {
                     Position position = new Position(getProtocolName());
                     position.setDeviceId(getDeviceSession(channel, remoteAddress, imei).getDeviceId());
                     getLastLocation(position, null);
@@ -387,6 +385,8 @@ public class FifotrackProtocolDecoder extends BaseProtocolDecoder {
                     photo.release();
                     photo = null;
                     return position;
+                } else {
+                    requestPhoto(channel, remoteAddress, imei, photoId);
                 }
             }
 
