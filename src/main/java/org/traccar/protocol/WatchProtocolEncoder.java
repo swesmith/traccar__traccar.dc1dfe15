@@ -61,7 +61,7 @@ public class WatchProtocolEncoder extends StringProtocolEncoder implements Strin
 
     protected ByteBuf formatBinaryCommand(Channel channel, Command command, String textPrefix, ByteBuf data) {
         boolean hasIndex = false;
-        String manufacturer = "CS";
+        String manufacturer = "C";
         if (channel != null) {
             WatchProtocolDecoder decoder = channel.pipeline().get(WatchProtocolDecoder.class);
             if (decoder != null) {
