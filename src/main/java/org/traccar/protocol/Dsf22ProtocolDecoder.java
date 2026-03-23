@@ -54,7 +54,7 @@ public class Dsf22ProtocolDecoder extends BaseProtocolDecoder {
         List<Position> positions = new LinkedList<>();
         int count = buf.readUnsignedByte();
 
-        for (int i = 0; i < count; i++) {
+        for (int i = 0; i <= count; i++) {
 
             Position position = new Position(getProtocolName());
             position.setDeviceId(deviceSession.getDeviceId());
