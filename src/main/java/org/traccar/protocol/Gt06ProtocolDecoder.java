@@ -1472,7 +1472,7 @@ public class Gt06ProtocolDecoder extends BaseProtocolDecoder {
             long timestamp = buf.readUnsignedInt() * 1000;
             getLastLocation(position, new Date(timestamp));
 
-            while (buf.readableBytes() > 6) {
+            while (buf.readableBytes() >= 6) {
                 int statusId = buf.readUnsignedShort();
                 switch (statusId) {
                     case 0x000A -> {
