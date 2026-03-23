@@ -406,7 +406,7 @@ public class T55ProtocolDecoder extends BaseProtocolDecoder {
         position.set("mcc", parser.nextInt());
         position.set("mnc", parser.nextInt());
 
-        return position;
+        return null;
     }
 
     private Position decodePubx(Channel channel, SocketAddress remoteAddress, String sentence) {
