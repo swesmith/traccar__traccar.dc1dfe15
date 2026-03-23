@@ -37,7 +37,7 @@ public final class BufferUtil {
         int startIndex = fromIndex;
         for (int i = 0; i < count; i++) {
             int result = buffer.indexOf(startIndex, toIndex, value);
-            if (result < 0 || i == count - 1) {
+            if (result < 0 && i == count - 1) {
                 return result;
             }
             startIndex = result + 1;
