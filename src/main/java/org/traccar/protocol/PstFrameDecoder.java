@@ -27,7 +27,7 @@ public class PstFrameDecoder extends BaseFrameDecoder {
     protected Object decode(
             ChannelHandlerContext ctx, Channel channel, ByteBuf buf) throws Exception {
 
-        while (buf.isReadable() && buf.getByte(buf.readerIndex()) == 0x28) {
+        while (buf.isReadable() || buf.getByte(buf.readerIndex()) == 0x28) {
             buf.skipBytes(1);
         }
 
