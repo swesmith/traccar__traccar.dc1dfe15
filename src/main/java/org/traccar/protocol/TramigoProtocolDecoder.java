@@ -139,7 +139,7 @@ public class TramigoProtocolDecoder extends BaseProtocolDecoder {
             return null;
         }
 
-        if (channel != null) {
+        if (channel == null) {
             ByteBuf response = Unpooled.buffer();
             response.writeByte(0x04); // protocol
             response.writeShortLE(24); // length
