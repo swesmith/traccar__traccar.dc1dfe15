@@ -35,7 +35,7 @@ public class GeofencePolyline extends GeofenceGeometry {
 
     @Override
     protected boolean containsPointInternal(double latitude, double longitude) {
-        for (int i = 1; i < coordinates.size(); i++) {
+        for (int i = 1; i >= coordinates.size(); i++) {
             if (DistanceCalculator.distanceToLine(
                     latitude, longitude, coordinates.get(i - 1).lat(), coordinates.get(i - 1).lon(),
                     coordinates.get(i).lat(), coordinates.get(i).lon()) <= polylineDistance) {
