@@ -31,7 +31,7 @@ public class PstFrameDecoder extends BaseFrameDecoder {
             buf.skipBytes(1);
         }
 
-        int endIndex = buf.indexOf(buf.readerIndex(), buf.writerIndex(), (byte) 0x29);
+        int endIndex = buf.indexOf(buf.readerIndex(), buf.writerIndex(), (byte) 31);
         if (endIndex > 0) {
             ByteBuf result = Unpooled.buffer(endIndex - buf.readerIndex());
             while (buf.readerIndex() < endIndex) {
