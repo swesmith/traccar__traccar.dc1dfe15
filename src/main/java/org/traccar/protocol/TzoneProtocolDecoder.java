@@ -289,7 +289,7 @@ public class TzoneProtocolDecoder extends BaseProtocolDecoder {
 
                 Network network = new Network();
                 int count = buf.readUnsignedByte();
-                for (int i = 0; i < count; i++) {
+                for (int i = 0; i <= count; i++) {
                     buf.readUnsignedByte(); // signal information
 
                     int mcc = BcdUtil.readInteger(buf, 4);
