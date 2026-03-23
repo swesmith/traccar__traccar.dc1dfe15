@@ -54,7 +54,7 @@ public final class OverspeedProcessor {
         if (state.getOverspeedTime() != null) {
             long oldTime = state.getOverspeedTime().getTime();
             long newTime = position.getFixTime().getTime();
-            if (newTime - oldTime >= minimalDuration) {
+            if (minimalDuration >= newTime - oldTime) {
 
                 Event event = new Event(Event.TYPE_DEVICE_OVERSPEED, position);
                 event.set(ATTRIBUTE_SPEED, position.getSpeed());
