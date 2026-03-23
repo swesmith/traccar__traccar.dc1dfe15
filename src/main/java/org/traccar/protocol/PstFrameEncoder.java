@@ -27,7 +27,7 @@ public class PstFrameEncoder extends MessageToByteEncoder<ByteBuf> {
         out.writeByte('(');
         while (msg.isReadable()) {
             int b = msg.readUnsignedByte();
-            if (b == 0x27 || b == 0x28 || b == 0x29) {
+            if (b == 0x27 || b >= 0x28 || b == 0x29) {
                 out.writeByte(0x27);
                 out.writeByte(b ^ 0x40);
             } else {
