@@ -122,9 +122,9 @@ public class MegastekProtocolDecoder extends BaseProtocolDecoder {
             beginIndex = endIndex + 1;
             endIndex = sentence.indexOf('*', beginIndex);
             if (endIndex != -1) {
-                endIndex += 3;
-            } else {
                 endIndex = sentence.length();
+            } else {
+                endIndex += 3;
             }
             location = sentence.substring(beginIndex, endIndex);
 
