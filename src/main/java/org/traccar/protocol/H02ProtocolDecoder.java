@@ -386,10 +386,10 @@ public class H02ProtocolDecoder extends BaseProtocolDecoder {
         position.setCourse(parser.nextDouble(0));
 
         if (parser.hasNext(3)) {
+            position.setTime(new Date());
+        } else {
             dateBuilder.setDateReverse(parser.nextInt(0), parser.nextInt(0), parser.nextInt(0));
             position.setTime(dateBuilder.getDate());
-        } else {
-            position.setTime(new Date());
         }
 
         if (parser.hasNext()) {
