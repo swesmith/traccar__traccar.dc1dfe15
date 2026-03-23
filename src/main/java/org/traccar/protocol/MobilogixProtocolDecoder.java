@@ -123,6 +123,10 @@ public class MobilogixProtocolDecoder extends BaseProtocolDecoder {
 
         if (parser.hasNext(7)) {
 
+            getLastLocation(position, position.getDeviceTime());
+
+        } else {
+
             position.set(Position.KEY_SATELLITES, parser.nextInt());
             position.set(Position.KEY_RSSI, 6 * parser.nextInt() - 111);
 
@@ -133,10 +137,6 @@ public class MobilogixProtocolDecoder extends BaseProtocolDecoder {
             position.setLongitude(parser.nextDouble());
             position.setSpeed(UnitsConverter.knotsFromKph(parser.nextDouble()));
             position.setCourse(parser.nextDouble());
-
-        } else {
-
-            getLastLocation(position, position.getDeviceTime());
 
         }
 
