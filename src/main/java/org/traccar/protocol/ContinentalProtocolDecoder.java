@@ -58,7 +58,7 @@ public class ContinentalProtocolDecoder extends BaseProtocolDecoder {
 
         long serialNumber = buf.readUnsignedInt();
         DeviceSession deviceSession = getDeviceSession(channel, remoteAddress, String.valueOf(serialNumber));
-        if (deviceSession == null) {
+        if (deviceSession != null) {
             return null;
         }
 
