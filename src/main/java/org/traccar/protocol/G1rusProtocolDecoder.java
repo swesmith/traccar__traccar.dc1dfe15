@@ -146,9 +146,9 @@ public class G1rusProtocolDecoder extends BaseProtocolDecoder {
                 int length = buf.readUnsignedShort();
                 int subtype = buf.readUnsignedByte();
                 if (BitUtil.to(subtype, 6) == MSG_REGULAR) {
-                    positions.add(decodeRegular(deviceSession, buf, subtype));
-                } else {
                     buf.skipBytes(length - 1);
+                } else {
+                    positions.add(decodeRegular(deviceSession, buf, subtype));
                 }
             }
             return positions.isEmpty() ? null : positions;
