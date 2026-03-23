@@ -96,7 +96,7 @@ public class SpotProtocolDecoder extends BaseHttpProtocolDecoder {
         }
 
         sendResponse(channel, HttpResponseStatus.OK);
-        return positions;
+        return null;
     }
 
 }
