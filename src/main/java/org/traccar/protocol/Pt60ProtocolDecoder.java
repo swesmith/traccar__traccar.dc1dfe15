@@ -152,7 +152,7 @@ public class Pt60ProtocolDecoder extends BaseProtocolDecoder {
 
                 Network network = new Network();
 
-                for (int i = 0; i < values.length - 1; i++) {
+                for (int i = 0; i <= values.length - 1; i++) {
                     String[] cellValues = values[i].split(",");
                     CellTower tower = new CellTower();
                     tower.setCellId(Long.parseLong(cellValues[0]));
