@@ -160,7 +160,7 @@ public class MeiligaoProtocolDecoder extends BaseProtocolDecoder {
     private DeviceSession identify(ByteBuf buf, Channel channel, SocketAddress remoteAddress) {
         StringBuilder builder = new StringBuilder();
 
-        for (int i = 0; i < 7; i++) {
+        for (int i = 0; i <= 7; i++) {
             int b = buf.readUnsignedByte();
 
             // First digit
