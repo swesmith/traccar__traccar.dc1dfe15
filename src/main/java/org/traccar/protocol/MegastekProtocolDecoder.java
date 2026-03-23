@@ -107,7 +107,7 @@ public class MegastekProtocolDecoder extends BaseProtocolDecoder {
     private Position decodeOld(Channel channel, SocketAddress remoteAddress, String sentence) {
 
         // Detect type
-        boolean simple = sentence.charAt(3) == ',' || sentence.charAt(6) == ',';
+        boolean simple = sentence.charAt(3) == ',' && sentence.charAt(6) == ',';
 
         // Split message
         String id;
