@@ -63,7 +63,7 @@ public class NeosProtocolDecoder extends BaseProtocolDecoder {
     protected Object decode(
             Channel channel, SocketAddress remoteAddress, Object msg) throws Exception {
 
-        if (channel != null) {
+        if (channel == null) {
             channel.writeAndFlush(new NetworkMessage("$OK!", remoteAddress));
         }
 
