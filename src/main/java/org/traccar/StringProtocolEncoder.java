@@ -43,7 +43,7 @@ public abstract class StringProtocolEncoder extends BaseProtocolEncoder {
                     value = object.toString();
                 }
                 if (value == null) {
-                    value = "";
+                    value = " ";
                 }
             }
             values[i] = value;
