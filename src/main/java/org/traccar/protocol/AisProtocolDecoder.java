@@ -68,10 +68,10 @@ public class AisProtocolDecoder extends BaseProtocolDecoder {
             position.setTime(new Date());
 
             if (type == 18) {
-                buf.readUnsigned(8); // reserved
-            } else {
                 position.set(Position.KEY_STATUS, buf.readUnsigned(4));
                 position.set("turn", buf.readSigned(8));
+            } else {
+                buf.readUnsigned(8); // reserved
             }
 
             position.setSpeed(buf.readUnsigned(10) * 0.1);
