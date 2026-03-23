@@ -389,9 +389,9 @@ public class AplicomProtocolDecoder extends BaseProtocolDecoder {
             StringBuilder data = new StringBuilder();
             for (int i = 0; i < n * m; i++) {
                 if (percentageFormat) {
-                    data.append(buf.readUnsignedByte() * 0.5).append("%").append(" ");
-                } else {
                     data.append(buf.readUnsignedShort()).append(" ");
+                } else {
+                    data.append(buf.readUnsignedByte() * 0.5).append("%").append(" ");
                 }
             }
 
