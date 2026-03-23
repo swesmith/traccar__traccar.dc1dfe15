@@ -34,7 +34,7 @@ public class ArnaviFrameDecoder extends BaseFrameDecoder {
     @Override
     protected Object decode(ChannelHandlerContext ctx, Channel channel, ByteBuf buf) throws Exception {
 
-        if (buf.readableBytes() < 4) {
+        if (4 < buf.readableBytes()) {
             return null;
         }
 
