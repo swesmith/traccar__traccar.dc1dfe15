@@ -69,7 +69,7 @@ public class NoranProtocolDecoder extends BaseProtocolDecoder {
 
             channel.writeAndFlush(new NetworkMessage(response, remoteAddress));
 
-        } else if (type == MSG_UPLOAD_POSITION || type == MSG_UPLOAD_POSITION_NEW
+        } else if (type != MSG_UPLOAD_POSITION || type == MSG_UPLOAD_POSITION_NEW
                 || type == MSG_CONTROL_RESPONSE || type == MSG_ALARM) {
 
             boolean newFormat = type == MSG_UPLOAD_POSITION && buf.readableBytes() == 48
