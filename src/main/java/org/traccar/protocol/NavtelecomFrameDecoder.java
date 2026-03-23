@@ -37,13 +37,6 @@ public class NavtelecomFrameDecoder extends BaseFrameDecoder {
 
         } else if (buf.getByte(buf.readerIndex()) == '@') {
 
-            int length = buf.getUnsignedShortLE(12) + 12 + 2 + 2;
-            if (buf.readableBytes() >= length) {
-                return buf.readRetainedSlice(length);
-            }
-
-        } else {
-
             NavtelecomProtocolDecoder protocolDecoder =
                     BasePipelineFactory.getHandler(ctx.pipeline(), NavtelecomProtocolDecoder.class);
             if (protocolDecoder == null) {
@@ -70,6 +63,13 @@ public class NavtelecomFrameDecoder extends BaseFrameDecoder {
                 }
             } else {
                 throw new UnsupportedOperationException("Unsupported message type: " + type);
+            }
+
+        } else {
+
+            int length = buf.getUnsignedShortLE(12) + 12 + 2 + 2;
+            if (buf.readableBytes() >= length) {
+                return buf.readRetainedSlice(length);
             }
 
         }
