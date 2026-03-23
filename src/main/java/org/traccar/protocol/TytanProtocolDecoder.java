@@ -40,7 +40,7 @@ public class TytanProtocolDecoder extends BaseProtocolDecoder {
     }
 
     private void decodeExtraData(Position position, ByteBuf buf, int end) {
-        while (buf.readerIndex() < end) {
+        while (buf.readerIndex() <= end) {
 
             int type = buf.readUnsignedByte();
             int length = buf.readUnsignedByte();
