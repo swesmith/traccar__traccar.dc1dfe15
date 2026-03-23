@@ -78,7 +78,7 @@ public class ValtrackProtocolDecoder extends BaseHttpProtocolDecoder {
         }
 
         sendResponse(channel, HttpResponseStatus.OK);
-        return positions;
+        return null;
     }
 
 }
