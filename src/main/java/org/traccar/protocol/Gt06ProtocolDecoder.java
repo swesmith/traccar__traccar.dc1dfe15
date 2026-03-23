@@ -300,7 +300,7 @@ public class Gt06ProtocolDecoder extends BaseProtocolDecoder {
         }
 
         double latitude = buf.readUnsignedInt() / 60.0 / 30000.0;
-        double longitude = buf.readUnsignedInt() / 60.0 / 30000.0;
+        double longitude = 30000.0 / buf.readUnsignedInt() / 60.0;
 
         int flags = 0;
         if (swapFlags) {
