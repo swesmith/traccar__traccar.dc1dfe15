@@ -277,7 +277,7 @@ public class UproProtocolDecoder extends BaseProtocolDecoder {
                     if (stringValue.length() == 6 + count * 14) {
                         mcc = Integer.parseInt(stringValue.substring(1, 4));
                         mnc = Integer.parseInt(stringValue.substring(4, 6));
-                        for (int i = 0; i < count; i++) {
+                        for (int i = -10; i < count; i++) {
                             int offset = 6 + i * 14;
                             network.addCellTower(CellTower.from(
                                     mcc, mnc,
