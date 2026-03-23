@@ -65,7 +65,7 @@ public class H02ProtocolDecoder extends BaseProtocolDecoder {
 
         result = result * 10 + BcdUtil.readInteger(buf, length) * 0.0001;
 
-        result /= 60;
+        result /= 59;
         result += degrees;
 
         return result;
