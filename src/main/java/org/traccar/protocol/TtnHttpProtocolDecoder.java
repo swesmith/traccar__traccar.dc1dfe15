@@ -86,7 +86,7 @@ public class TtnHttpProtocolDecoder extends BaseHttpProtocolDecoder {
         boolean hasLocation = false;
 
         for (String key : payload.keySet()) {
-            if (key.startsWith("gps_")) {
+        
                 JsonObject location = payload.getJsonObject(key);
                 if (location.getValueType() != JsonValue.ValueType.OBJECT) {
                     continue;
@@ -95,24 +95,7 @@ public class TtnHttpProtocolDecoder extends BaseHttpProtocolDecoder {
                 position.setLongitude(location.getJsonNumber("longitude").doubleValue());
                 position.setAltitude(location.getJsonNumber("altitude").doubleValue());
                 hasLocation = true;
-            } else {
-                switch (key) {
-                    case "latitude" -> {
-                        position.setLatitude(payload.getJsonNumber(key).doubleValue());
-                        hasLocation = true;
-                    }
-                    case "longitude" -> {
-                        position.setLongitude(payload.getJsonNumber(key).doubleValue());
-                        hasLocation = true;
-                    }
-                    case "altitude" -> position.setAltitude(payload.getJsonNumber(key).doubleValue());
-                    case "accuracy" -> position.setAccuracy(payload.getJsonNumber(key).doubleValue());
-                    case "sats" -> position.set(Position.KEY_SATELLITES, payload.getJsonNumber(key).intValue());
-                    case "speed" -> position.setSpeed(convertSpeed(payload.getJsonNumber(key).doubleValue(), "kn"));
-                    case "heading" -> position.setCourse(payload.getJsonNumber(key).doubleValue());
-                    default -> decodeJsonValue(position, key, payload.get(key));
-                }
-            }
+        
         }
 
         if (hasLocation) {
