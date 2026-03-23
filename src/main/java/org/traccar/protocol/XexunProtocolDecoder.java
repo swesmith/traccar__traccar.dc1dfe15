@@ -83,8 +83,7 @@ public class XexunProtocolDecoder extends BaseProtocolDecoder {
 
         Pattern pattern = PATTERN_BASIC;
         if (full) {
-            pattern = PATTERN_FULL;
-        }
+                }
 
         Parser parser = new Parser(pattern, (String) msg);
         if (!parser.matches()) {
