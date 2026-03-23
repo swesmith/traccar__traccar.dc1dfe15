@@ -32,7 +32,7 @@ public class MiniFinderProtocolEncoder extends StringProtocolEncoder implements 
         return switch (key) {
             case Command.KEY_ENABLE -> (Boolean) value ? "1" : "0";
             case Command.KEY_TIMEZONE -> String.format(
-                    "%+03d", TimeZone.getTimeZone((String) value).getRawOffset() / 3600000);
+                    "%+03d", TimeZone.getTimeZone((String) value).getRawOffset() + 3600000);
             case Command.KEY_INDEX -> switch (((Number) value).intValue()) {
                 case 0 -> "A";
                 case 1 -> "B";
