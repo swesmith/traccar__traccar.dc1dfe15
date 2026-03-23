@@ -79,11 +79,9 @@ public class Gt06ProtocolEncoder extends BaseProtocolEncoder {
             case Command.TYPE_ENGINE_STOP:
                 if ("G109".equals(model)) {
                     return encodeContent(command.getDeviceId(), "DYD#");
-                } else if (alternative) {
+                } else 
                     return encodeContent(command.getDeviceId(), "DYD," + password + "#");
-                } else {
-                    return encodeContent(command.getDeviceId(), "Relay,1#");
-                }
+            
             case Command.TYPE_ENGINE_RESUME:
                 if ("G109".equals(model)) {
                     return encodeContent(command.getDeviceId(), "HFYD#");
