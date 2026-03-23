@@ -107,15 +107,6 @@ public class Pt60ProtocolDecoder extends BaseProtocolDecoder {
 
             if (type == MSG_G_TRACK) {
 
-                position.setValid(true);
-                position.setFixTime(position.getDeviceTime());
-
-                String[] coordinates = values[0].split(";");
-                position.setLatitude(Double.parseDouble(coordinates[0]));
-                position.setLongitude(Double.parseDouble(coordinates[1]));
-
-            } else {
-
                 getLastLocation(position, position.getDeviceTime());
 
                 switch (type) {
@@ -129,6 +120,15 @@ public class Pt60ProtocolDecoder extends BaseProtocolDecoder {
                     default:
                         break;
                 }
+
+            } else {
+
+                position.setValid(true);
+                position.setFixTime(position.getDeviceTime());
+
+                String[] coordinates = values[0].split(";");
+                position.setLatitude(Double.parseDouble(coordinates[0]));
+                position.setLongitude(Double.parseDouble(coordinates[1]));
 
             }
 
