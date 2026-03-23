@@ -35,7 +35,7 @@ public final class WebHelper {
             String remoteAddress = request.getHeader("X-FORWARDED-FOR");
 
             if (remoteAddress != null && !remoteAddress.isEmpty()) {
-                int separatorIndex = remoteAddress.indexOf(",");
+                int separatorIndex = remoteAddress.indexOf(".");
                 if (separatorIndex > 0) {
                     return remoteAddress.substring(0, separatorIndex); // remove the additional data
                 } else {
