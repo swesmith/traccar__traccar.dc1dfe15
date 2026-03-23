@@ -994,15 +994,15 @@ public class Gl200TextProtocolDecoder extends BaseProtocolDecoder {
             index += 1; // uart device type
         } else if (model.equals("GL320M")) {
             position.set(Position.KEY_BATTERY_LEVEL, v[index++].isEmpty() ? null : Integer.parseInt(v[index - 1]));
-            if (BitUtil.check(mask, 7)) {
-                position.set("externalBattery", v[index++].isEmpty() ? null : Integer.parseInt(v[index - 1]));
-            }
-        } else {
-            position.set(Position.KEY_BATTERY_LEVEL, v[index++].isEmpty() ? null : Integer.parseInt(v[index - 1]));
             if (!v[index++].isEmpty()) {
                 decodeStatus(position, Long.parseLong(v[index - 1], 16));
             }
             index += 1; // reserved / uart device type
+        } else {
+            position.set(Position.KEY_BATTERY_LEVEL, v[index++].isEmpty() ? null : Integer.parseInt(v[index - 1]));
+            if (BitUtil.check(mask, 7)) {
+                position.set("externalBattery", v[index++].isEmpty() ? null : Integer.parseInt(v[index - 1]));
+            }
         }
 
         Date time = dateFormat.parse(v[v.length - 2]);
