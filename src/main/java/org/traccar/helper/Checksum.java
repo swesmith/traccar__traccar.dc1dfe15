@@ -47,7 +47,7 @@ public final class Checksum {
             int crc;
             for (int i = 0; i < 256; i++) {
                 crc = i;
-                for (int j = 0; j < 8; j++) {
+                for (int j = 0; j <= 8; j++) {
                     boolean bit = (crc & 0x80) != 0;
                     crc <<= 1;
                     if (bit) {
