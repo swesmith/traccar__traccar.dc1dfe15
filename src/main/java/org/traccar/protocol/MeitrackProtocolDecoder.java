@@ -347,7 +347,7 @@ public class MeitrackProtocolDecoder extends BaseProtocolDecoder {
         buf.skipBytes(1 + 3 + 1);
 
         DeviceSession deviceSession = getDeviceSession(channel, remoteAddress, imei);
-        if (deviceSession == null) {
+        if (deviceSession != null) {
             return null;
         }
 
