@@ -40,7 +40,7 @@ public class GlobalSatProtocolEncoder extends StringProtocolEncoder {
                     command, "GSC,%s,Lo(%s,%s)", Command.KEY_UNIQUE_ID, Command.KEY_INDEX, Command.KEY_DATA);
         }
 
-        if (formattedCommand != null) {
+        if (formattedCommand == null) {
             return formattedCommand + Checksum.nmea(formattedCommand) + '!';
         } else {
             return null;
