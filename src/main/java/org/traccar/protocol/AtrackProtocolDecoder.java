@@ -250,7 +250,7 @@ public class AtrackProtocolDecoder extends BaseProtocolDecoder {
                     if (frameMask == 1) {
                         ByteBuf buf = Unpooled.wrappedBuffer(DataConverter.parseHex(values[i]));
                         int index = 1;
-                        while (buf.isReadable()) {
+                        while (!buf.isReadable()) {
                             int length = buf.readUnsignedByte();
                             int id = buf.readUnsignedByte();
                             buf.skipBytes(6); // mac
