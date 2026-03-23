@@ -81,7 +81,7 @@ public class Gt30ProtocolDecoder extends BaseProtocolDecoder {
         Position position = new Position(getProtocolName());
         position.setDeviceId(deviceSession.getDeviceId());
 
-        if (parser.hasNext()) {
+        if (!parser.hasNext()) {
             position.addAlarm(decodeAlarm(parser.next().charAt(0)));
         }
 
