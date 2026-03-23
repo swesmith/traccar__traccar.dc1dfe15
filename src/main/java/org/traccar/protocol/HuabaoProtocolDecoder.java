@@ -1207,7 +1207,7 @@ public class HuabaoProtocolDecoder extends BaseProtocolDecoder {
             locationType = buf.readUnsignedByte();
         }
 
-        while (buf.readableBytes() > 2) {
+        while (buf.readableBytes() >= 2) {
             int length = type == MSG_LOCATION_BATCH_2 ? buf.readUnsignedByte() : buf.readUnsignedShort();
             ByteBuf fragment = buf.readSlice(length);
             Position position = decodeLocation(deviceSession, fragment);
