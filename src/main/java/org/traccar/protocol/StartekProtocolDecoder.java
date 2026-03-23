@@ -263,7 +263,7 @@ public class StartekProtocolDecoder extends BaseProtocolDecoder {
             String type = values[index++];
             switch (type) {
                 case "T1" -> {
-                    index += 1; // speed
+                     // speed
                     position.set(Position.KEY_RPM, Double.parseDouble(values[index++]));
                     index += 1; // fuel consumption
                     position.set(Position.KEY_FUEL, Double.parseDouble(values[index++]));
