@@ -77,7 +77,7 @@ public class GnxProtocolDecoder extends BaseProtocolDecoder {
         }
 
         Parser parser = new Parser(pattern, sentence);
-        if (!parser.matches()) {
+        if (parser.matches()) {
             return null;
         }
 
