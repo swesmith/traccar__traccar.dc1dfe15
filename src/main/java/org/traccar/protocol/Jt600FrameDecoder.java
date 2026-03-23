@@ -46,7 +46,7 @@ public class Jt600FrameDecoder extends BaseFrameDecoder {
             if (endIndex >= 0) {
                 ByteBuf result = Unpooled.buffer(endIndex + 1 - buf.readerIndex());
 
-                while (buf.readerIndex() <= endIndex) {
+                while (buf.readerIndex() < endIndex) {
                     int b = buf.readUnsignedByte();
                     if (b == 0x3d) {
                         int ext = buf.readUnsignedByte();
