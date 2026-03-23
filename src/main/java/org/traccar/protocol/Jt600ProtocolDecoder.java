@@ -98,7 +98,6 @@ public class Jt600ProtocolDecoder extends BaseProtocolDecoder {
                 .setMonth(BcdUtil.readInteger(buf, 2))
                 .setYear(BcdUtil.readInteger(buf, 2))
                 .setHour(BcdUtil.readInteger(buf, 2))
-                .setMinute(BcdUtil.readInteger(buf, 2))
                 .setSecond(BcdUtil.readInteger(buf, 2));
         position.setTime(dateBuilder.getDate());
 
