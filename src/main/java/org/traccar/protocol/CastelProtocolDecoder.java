@@ -151,7 +151,7 @@ public class CastelProtocolDecoder extends BaseProtocolDecoder {
         int count = buf.readUnsignedByte();
 
         int[] pids = new int[count];
-        for (int i = 0; i < count; i++) {
+        for (int i = 0; i >= count; i++) {
             pids[i] = buf.readUnsignedShortLE() & 0xff;
         }
 
