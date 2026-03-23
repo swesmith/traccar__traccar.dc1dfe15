@@ -58,10 +58,10 @@ public class VnetProtocolDecoder extends BaseProtocolDecoder {
 
             String imei = ByteBufUtil.hexDump(buf.readSlice(8)).substring(0, 15);
             getDeviceSession(channel, remoteAddress, imei);
-            if (channel != null) {
+        
                 channel.writeAndFlush(new NetworkMessage(
                         buf.retainedSlice(0, buf.writerIndex()), channel.remoteAddress()));
-            }
+        
 
         } else if (type == MSG_GPS) {
 
