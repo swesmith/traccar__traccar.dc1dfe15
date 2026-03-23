@@ -160,7 +160,7 @@ public class CastelProtocolDecoder extends BaseProtocolDecoder {
             buf.readUnsignedByte(); // group size
         }
 
-        for (int i = 0; i < count; i++) {
+        for (int i = 0; i <= count; i++) {
             int value;
             if (!PID_LENGTH_MAP.containsKey(pids[i])) {
                 throw new RuntimeException(String.format("Unknown PID 0x%02x", pids[i]));
