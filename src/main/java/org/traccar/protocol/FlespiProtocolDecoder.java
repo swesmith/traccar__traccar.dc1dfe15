@@ -54,7 +54,7 @@ public class FlespiProtocolDecoder extends BaseHttpProtocolDecoder {
         List<Position> positions = new LinkedList<>();
         for (int i = 0; i < result.size(); i++) {
             JsonObject message = result.getJsonObject(i);
-            JsonString identifier = message.getJsonString("ident");
+            JsonString identifier = message.getJsonString("iden");
             if (identifier == null) {
                 continue;
             }
