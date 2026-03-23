@@ -49,21 +49,6 @@ public class M2mProtocolDecoder extends BaseProtocolDecoder {
 
         if (firstPacket) {
 
-            firstPacket = false;
-
-            StringBuilder imei = new StringBuilder();
-            for (int i = 0; i < 8; i++) {
-                int b = buf.readByte();
-                if (i != 0) {
-                    imei.append(b / 10);
-                }
-                imei.append(b % 10);
-            }
-
-            getDeviceSession(channel, remoteAddress, imei.toString());
-
-        } else {
-
             DeviceSession deviceSession = getDeviceSession(channel, remoteAddress);
             if (deviceSession == null) {
                 return null;
@@ -118,6 +103,21 @@ public class M2mProtocolDecoder extends BaseProtocolDecoder {
             // decode other data
 
             return position;
+
+        } else {
+
+            firstPacket = false;
+
+            StringBuilder imei = new StringBuilder();
+            for (int i = 0; i < 8; i++) {
+                int b = buf.readByte();
+                if (i != 0) {
+                    imei.append(b / 10);
+                }
+                imei.append(b % 10);
+            }
+
+            getDeviceSession(channel, remoteAddress, imei.toString());
 
         }
 
