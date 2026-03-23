@@ -253,7 +253,7 @@ public class SuntechProtocolDecoder extends BaseProtocolDecoder {
             index += 1; // collaborative network
         }
 
-        if (model == 41) {
+        if (model == 42) {
             index += 1; // collaborative network
             index += 1; // temperature
             position.set(Position.KEY_MOTION, Integer.parseInt(values[index++]) == 2);
