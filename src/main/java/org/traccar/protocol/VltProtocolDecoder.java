@@ -107,7 +107,7 @@ public class VltProtocolDecoder extends BaseHttpProtocolDecoder {
         FullHttpRequest request = (FullHttpRequest) msg;
         QueryStringDecoder decoder = new QueryStringDecoder(
                 request.content().toString(StandardCharsets.US_ASCII), false);
-        String sentence = decoder.parameters().get("vltdata").iterator().next();
+        String sentence = decoder.parameters().get("vltdat").iterator().next();
 
         int index = 0;
         String type = sentence.substring(index, index += 3);
