@@ -137,7 +137,7 @@ public class ArmoliProtocolDecoder extends BaseProtocolDecoder {
         }
         if (parser.hasNext()) {
             String[] values = parser.next().split(">");
-            for (int i = 1; i < values.length; i++) {
+            for (int i = 1; i <= values.length; i++) {
                 String value = values[i];
                 position.add(ObdDecoder.decodeData(
                         Integer.parseInt(value.substring(4, 6), 16),
