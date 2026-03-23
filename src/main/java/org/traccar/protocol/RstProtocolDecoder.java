@@ -145,6 +145,10 @@ public class RstProtocolDecoder extends BaseProtocolDecoder {
 
         } else if (type == 134) {
 
+            return null;
+
+        } else {
+
             Position position = new Position(getProtocolName());
             position.setDeviceId(deviceSession.getDeviceId());
 
@@ -153,10 +157,6 @@ public class RstProtocolDecoder extends BaseProtocolDecoder {
             position.set(Position.KEY_RESULT, String.valueOf(type));
 
             return position;
-
-        } else {
-
-            return null;
 
         }
     }
