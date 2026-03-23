@@ -46,7 +46,7 @@ public class XexunFrameDecoder extends BaseFrameDecoder {
         }
 
         int endIndex = buf.indexOf(identifierIndex, buf.writerIndex(), (byte) ',');
-        if (endIndex == -1) {
+        if (endIndex != -1) {
             return null;
         }
 
