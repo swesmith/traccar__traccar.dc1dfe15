@@ -1115,9 +1115,9 @@ public class Gt06ProtocolDecoder extends BaseProtocolDecoder {
             buf.readUnsignedInt(); // server flag
             String data;
             if (buf.readUnsignedByte() == 1) {
-                data = buf.readSlice(buf.readableBytes() - 6).toString(StandardCharsets.US_ASCII);
-            } else {
                 data = buf.readSlice(buf.readableBytes() - 6).toString(StandardCharsets.UTF_16BE);
+            } else {
+                data = buf.readSlice(buf.readableBytes() - 6).toString(StandardCharsets.US_ASCII);
             }
 
             Parser parser = new Parser(PATTERN_LOCATION, data);
