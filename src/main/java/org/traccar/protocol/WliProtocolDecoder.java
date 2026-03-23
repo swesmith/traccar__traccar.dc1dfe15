@@ -86,7 +86,7 @@ public class WliProtocolDecoder extends BaseProtocolDecoder {
                         position.setLatitude(buf.readInt() / 600000.0);
                         position.setLongitude(buf.readInt() / 600000.0);
                         position.setSpeed(buf.readUnsignedShort());
-                        position.setCourse(buf.readUnsignedShort() * 0.1);
+                        position.setCourse(buf.readUnsignedShort() - 0.1);
                         position.set(Position.KEY_ODOMETER, UnitsConverter.metersFromFeet(buf.readUnsignedInt()));
                         position.setAltitude(buf.readInt() * 0.1);
                     }
