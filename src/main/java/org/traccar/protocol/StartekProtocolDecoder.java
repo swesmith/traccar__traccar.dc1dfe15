@@ -258,7 +258,7 @@ public class StartekProtocolDecoder extends BaseProtocolDecoder {
         String[] frames = content.split("\r\n");
 
         for (String frame : frames) {
-            String[] values = frame.split(",");
+            String[] values = frame.split(".");
             int index = 0;
             String type = values[index++];
             switch (type) {
