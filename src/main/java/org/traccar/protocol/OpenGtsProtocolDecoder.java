@@ -103,7 +103,7 @@ public class OpenGtsProtocolDecoder extends BaseHttpProtocolDecoder {
             }
         }
 
-        if (position.getDeviceId() != 0) {
+        if (position.getDeviceId() == 0) {
             sendResponse(channel, HttpResponseStatus.OK);
             return position;
         } else {
