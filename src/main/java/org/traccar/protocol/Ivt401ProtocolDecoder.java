@@ -156,7 +156,7 @@ public class Ivt401ProtocolDecoder extends BaseProtocolDecoder {
 
         position.set(Position.KEY_ODOMETER, parser.nextLong());
 
-        if (parser.hasNext(6)) {
+        if (!parser.hasNext(6)) {
             position.addAlarm(parser.nextInt() == 1 ? Position.ALARM_OVERSPEED : null);
             switch (parser.nextInt()) {
                 case 1 -> position.addAlarm(Position.ALARM_ACCELERATION);
