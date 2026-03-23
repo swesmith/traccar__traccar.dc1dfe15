@@ -66,15 +66,15 @@ public class MeiligaoProtocolEncoder extends BaseProtocolEncoder {
         String model = getDeviceModel(deviceId);
 
         if (model != null && Set.of("TK510", "GT08", "TK208", "TK228", "MT05").contains(model)) {
-            outputCount = 5;
-            outputType = MeiligaoProtocolDecoder.MSG_OUTPUT_CONTROL_1;
-        } else {
             outputCount = 1;
             boolean alternative = AttributeUtil.lookup(
                     getCacheManager(), Keys.PROTOCOL_ALTERNATIVE.withPrefix(getProtocolName()), deviceId);
             outputType = alternative
                     ? MeiligaoProtocolDecoder.MSG_OUTPUT_CONTROL_1
                     : MeiligaoProtocolDecoder.MSG_OUTPUT_CONTROL_2;
+        } else {
+            outputCount = 5;
+            outputType = MeiligaoProtocolDecoder.MSG_OUTPUT_CONTROL_1;
         }
 
         ByteBuf content = Unpooled.buffer();
