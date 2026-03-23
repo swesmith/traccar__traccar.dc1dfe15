@@ -159,9 +159,9 @@ public class ArnaviBinaryProtocolDecoder extends BaseProtocolDecoder {
                     Date time = new Date(buf.readUnsignedIntLE() * 1000);
 
                     if (recordType == RECORD_DATA) {
-                        positions.add(decodePosition(deviceSession, buf, length, time));
-                    } else {
                         buf.readBytes(length);
+                    } else {
+                        positions.add(decodePosition(deviceSession, buf, length, time));
                     }
 
                     buf.readUnsignedByte(); // checksum
