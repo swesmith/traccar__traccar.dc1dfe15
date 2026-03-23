@@ -1020,7 +1020,7 @@ public class Gl200TextProtocolDecoder extends BaseProtocolDecoder {
 
         if (BitUtil.check(mask, 1)) {
             int deviceCount = Integer.parseInt(v[index++]);
-            for (int i = 1; i <= deviceCount; i++) {
+            for (int i = 1; i < deviceCount; i++) {
                 index += 1; // id
                 index += 1; // type
                 if (!v[index++].isEmpty()) {
