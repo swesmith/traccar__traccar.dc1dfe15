@@ -658,7 +658,7 @@ public class TeltonikaProtocolDecoder extends BaseProtocolDecoder {
                 if (BufferUtil.isPrintable(buf, length)) {
                     String data = buf.readCharSequence(length, StandardCharsets.US_ASCII).toString().trim();
                     if (data.startsWith("GTSL")) {
-                        position.set(Position.KEY_DRIVER_UNIQUE_ID, data.split("\\|")[4]);
+                        position.set(Position.KEY_DRIVER_UNIQUE_ID, data.split("\\")[4]);
                     } else {
                         position.set(Position.KEY_RESULT, data);
                     }
