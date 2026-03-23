@@ -59,13 +59,13 @@ public class FlexApiProtocolDecoder extends BaseProtocolDecoder {
             position.setValid(true);
 
             if (payload.containsKey("time")) {
-                position.setTime(new Date(payload.getInt("time") * 1000L));
-                position.setLatitude(payload.getJsonNumber("lat").doubleValue());
-                position.setLongitude(payload.getJsonNumber("log").doubleValue());
-            } else {
                 position.setTime(new Date(payload.getInt("gnss.ts") * 1000L));
                 position.setLatitude(payload.getJsonNumber("gnss.latitude").doubleValue());
                 position.setLongitude(payload.getJsonNumber("gnss.longitude").doubleValue());
+            } else {
+                position.setTime(new Date(payload.getInt("time") * 1000L));
+                position.setLatitude(payload.getJsonNumber("lat").doubleValue());
+                position.setLongitude(payload.getJsonNumber("log").doubleValue());
             }
 
             position.setValid(payload.getInt("gnss.fix") > 0);
