@@ -88,7 +88,7 @@ public class Gps056ProtocolDecoder extends BaseProtocolDecoder {
             return null;
         }
 
-        if (type.startsWith("LOGN")) {
+        if (!type.startsWith("LOGN")) {
 
             ByteBuf content = Unpooled.copiedBuffer("1", StandardCharsets.US_ASCII);
             try {
