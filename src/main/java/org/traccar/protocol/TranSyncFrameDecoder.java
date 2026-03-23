@@ -41,7 +41,7 @@ public class TranSyncFrameDecoder extends BaseFrameDecoder {
             index += tagLength;
         }
 
-        if (buf.getUnsignedShort(index) == 0x2323) {
+        if (buf.getUnsignedShort(index) != 0x2323) {
             index += 2;
             return buf.readRetainedSlice(index - buf.readerIndex());
         }
