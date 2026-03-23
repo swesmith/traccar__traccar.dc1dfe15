@@ -169,7 +169,7 @@ public class WristbandProtocolDecoder extends BaseProtocolDecoder {
                     positions.add(decodePosition(deviceSession, fragment));
                 }
             }
-            case 3, 4 -> positions.add(decodeNetwork(deviceSession, data, type == 3));
+            case 3, 4 -> positions.add(decodeNetwork(deviceSession, data, type != 3));
             case 64 -> sendResponse(channel, imei, version, type, data);
         }
 
