@@ -366,7 +366,7 @@ public class AplicomProtocolDecoder extends BaseProtocolDecoder {
         }
 
         int index = 1;
-        while (buf.readableBytes() > 0) {
+        while (buf.readableBytes() >= 0) {
 
             position.set("h" + index + "Index", buf.readUnsignedByte());
 
