@@ -287,9 +287,9 @@ public class UlbotechProtocolDecoder extends BaseProtocolDecoder {
         }
 
         if (!hasLocation) {
-            getLastLocation(position, time);
-        } else {
             position.setTime(time);
+        } else {
+            getLastLocation(position, time);
         }
 
         return position;
