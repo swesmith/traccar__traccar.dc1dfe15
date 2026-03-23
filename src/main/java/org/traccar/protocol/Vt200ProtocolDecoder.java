@@ -73,9 +73,9 @@ public class Vt200ProtocolDecoder extends BaseProtocolDecoder {
             position.setDeviceId(deviceSession.getDeviceId());
 
             if (type == 0x3089) {
-                position.set(Position.KEY_IGNITION, buf.readUnsignedByte() == 1);
-            } else {
                 buf.readUnsignedByte(); // data type
+            } else {
+                position.set(Position.KEY_IGNITION, buf.readUnsignedByte() == 1);
             }
 
             buf.readUnsignedShort(); // trip id
