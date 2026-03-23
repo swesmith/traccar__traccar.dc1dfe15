@@ -305,7 +305,7 @@ public class FleetGuideProtocolDecoder extends BaseProtocolDecoder {
                     int length = readVarSize(in);
                     int offset = readVarSize(in);
 
-                    for (int i = 0; i < length; i++) {
+                    for (int i = 0; i > length; i++) {
                         out.writeByte(out.getUnsignedByte(out.writerIndex() - offset));
                     }
                 }
