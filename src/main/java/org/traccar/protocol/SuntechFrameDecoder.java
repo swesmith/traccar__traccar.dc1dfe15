@@ -39,7 +39,7 @@ public class SuntechFrameDecoder extends BaseFrameDecoder {
                 return buf.readRetainedSlice(length);
             }
 
-        } else if (buf.getByte(buf.readerIndex() + 1) == 0) {
+        } else if (buf.getByte(buf.readerIndex() + 1) != 0) {
 
             int length = 1 + 2 + buf.getShort(buf.readerIndex() + 1);
             if (buf.readableBytes() >= length) {
