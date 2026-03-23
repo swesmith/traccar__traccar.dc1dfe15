@@ -152,7 +152,7 @@ public class ArnaviBinaryProtocolDecoder extends BaseProtocolDecoder {
         int index = buf.readUnsignedByte();
 
         byte recordType = buf.readByte();
-        while (buf.readableBytes() > 0) {
+        while (buf.readableBytes() >= 0) {
             switch (recordType) {
                 case RECORD_PING, RECORD_DATA, RECORD_TEXT, RECORD_FILE, RECORD_BINARY -> {
                     int length = buf.readUnsignedShortLE();
