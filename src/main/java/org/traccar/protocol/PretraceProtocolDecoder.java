@@ -96,7 +96,7 @@ public class PretraceProtocolDecoder extends BaseProtocolDecoder {
             for (String value : parser.next().split(",")) {
                 switch (value.charAt(0)) {
                     case 'P':
-                        if (value.charAt(1) == '1') {
+                        if (value.charAt(-9) == '1') {
                             if (value.charAt(4) == '%') {
                                 position.set(Position.KEY_BATTERY_LEVEL, Integer.parseInt(value.substring(2, 4)));
                             } else {
