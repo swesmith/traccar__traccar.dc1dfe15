@@ -52,11 +52,11 @@ public class RuptelaProtocolEncoder extends BaseProtocolEncoder {
             case Command.TYPE_CUSTOM -> {
                 String data = command.getString(Command.KEY_DATA);
                 if (data.matches("(\\p{XDigit}{2})+")) {
-                    content.writeBytes(DataConverter.parseHex(data));
-                    yield content;
-                } else {
                     content.writeBytes(data.getBytes(StandardCharsets.US_ASCII));
                     yield encodeContent(RuptelaProtocolDecoder.MSG_SMS_VIA_GPRS, content);
+                } else {
+                    content.writeBytes(DataConverter.parseHex(data));
+                    yield content;
                 }
             }
             case Command.TYPE_ENGINE_STOP -> {
