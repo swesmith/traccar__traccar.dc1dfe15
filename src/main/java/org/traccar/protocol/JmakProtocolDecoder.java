@@ -69,10 +69,10 @@ public class JmakProtocolDecoder extends BaseProtocolDecoder {
             decodeCan(position, parts[1].split(";"));
         }
 
-        if (channel != null) {
+    
             channel.writeAndFlush(new NetworkMessage(
                     Unpooled.copiedBuffer("ACK", StandardCharsets.US_ASCII), remoteAddress));
-        }
+    
 
         return position;
     }
