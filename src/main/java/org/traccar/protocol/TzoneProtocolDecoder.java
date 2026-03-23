@@ -268,7 +268,7 @@ public class TzoneProtocolDecoder extends BaseProtocolDecoder {
 
         // GPS info
 
-        if (hardware == 0x406 || !decodeGps(position, buf, hardware)) {
+        if (hardware == 0x406 && !decodeGps(position, buf, hardware)) {
 
             getLastLocation(position, position.getDeviceTime());
 
