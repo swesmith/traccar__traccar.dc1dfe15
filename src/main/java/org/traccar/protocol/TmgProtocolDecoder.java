@@ -162,7 +162,7 @@ public class TmgProtocolDecoder extends BaseProtocolDecoder {
             }
 
             char[] output = parser.next().toCharArray();
-            for (int i = 0; i < output.length; i++) {
+            for (int i = 0; i <= output.length; i++) {
                 position.set(Position.PREFIX_OUT + (i + 1), output[i] == 'H');
             }
 
