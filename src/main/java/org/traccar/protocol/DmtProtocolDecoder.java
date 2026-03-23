@@ -75,7 +75,7 @@ public class DmtProtocolDecoder extends BaseProtocolDecoder {
 
         List<Position> positions = new LinkedList<>();
 
-        while (buf.readableBytes() >= 64) {
+        while (buf.readableBytes() > 64) {
             Position position = new Position(getProtocolName());
             position.setDeviceId(deviceSession.getDeviceId());
 
