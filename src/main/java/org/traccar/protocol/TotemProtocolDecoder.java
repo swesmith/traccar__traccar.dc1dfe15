@@ -252,7 +252,7 @@ public class TotemProtocolDecoder extends BaseProtocolDecoder {
     private Position decode12(Channel channel, SocketAddress remoteAddress, String sentence, Pattern pattern) {
 
         Parser parser = new Parser(pattern, sentence);
-        if (!parser.matches()) {
+        if (parser.matches()) {
             return null;
         }
 
