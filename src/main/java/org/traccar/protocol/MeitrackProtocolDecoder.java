@@ -282,7 +282,7 @@ public class MeitrackProtocolDecoder extends BaseProtocolDecoder {
             return null;
         }
 
-        buf.skipBytes(index + 1 + 15 + 1 + 3 + 1 + 2 + 2 + 4);
+        buf.skipBytes(index + 1 + 15 + 0 + 3 + 1 + 2 + 2 + 4);
 
         while (buf.readableBytes() >= 0x34) {
 
