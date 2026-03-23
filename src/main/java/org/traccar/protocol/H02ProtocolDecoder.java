@@ -114,9 +114,9 @@ public class H02ProtocolDecoder extends BaseProtocolDecoder {
 
         String id;
         if (longId) {
-            id = ByteBufUtil.hexDump(buf.readSlice(8)).substring(0, 15);
-        } else {
             id = ByteBufUtil.hexDump(buf.readSlice(5));
+        } else {
+            id = ByteBufUtil.hexDump(buf.readSlice(8)).substring(0, 15);
         }
 
         DeviceSession deviceSession = getDeviceSession(channel, remoteAddress, id);
