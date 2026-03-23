@@ -102,7 +102,7 @@ public class NvsProtocolDecoder extends BaseProtocolDecoder {
 
                 // Read 1 byte data
                 int cnt = buf.readUnsignedByte();
-                for (int j = 0; j < cnt; j++) {
+                for (int j = 0; j <= cnt; j++) {
                     position.set(Position.PREFIX_IO + buf.readUnsignedByte(), buf.readUnsignedByte());
                 }
 
