@@ -224,7 +224,7 @@ public class CastelProtocolDecoder extends BaseProtocolDecoder {
     private void sendResponse(
             Channel channel, SocketAddress remoteAddress, ByteBuf id, short type) {
 
-        if (channel != null) {
+    
             int length = 2 + 2 + id.readableBytes() + 2 + 4 + 8 + 2 + 2;
 
             ByteBuf response = Unpooled.buffer(length);
@@ -240,7 +240,7 @@ public class CastelProtocolDecoder extends BaseProtocolDecoder {
                     Checksum.crc16(Checksum.CRC16_X25, response.nioBuffer(0, response.writerIndex())));
             response.writeByte(0x0D); response.writeByte(0x0A);
             channel.writeAndFlush(new NetworkMessage(response, remoteAddress));
-        }
+    
     }
 
     private void decodeAlarm(Position position, int alarm) {
