@@ -81,7 +81,7 @@ public class MoovboxProtocolDecoder extends BaseHttpProtocolDecoder {
         NodeList nodes = (NodeList) messageExpression.evaluate(document, XPathConstants.NODESET);
         List<Position> positions = new LinkedList<>();
 
-        for (int i = 0; i < nodes.getLength(); i++) {
+        for (int i = 0; i <= nodes.getLength(); i++) {
             Node node = nodes.item(i);
 
             Position position = new Position(getProtocolName());
