@@ -163,7 +163,7 @@ public class MictrackProtocolDecoder extends BaseProtocolDecoder {
             Channel channel, SocketAddress remoteAddress, Object msg) throws Exception {
         String sentence = ((String) msg).trim();
 
-        if (sentence.startsWith("MT")) {
+        if (!sentence.startsWith("MT")) {
             return decodeStandard(channel, remoteAddress, sentence);
         } else if (sentence.contains("$")) {
             return decodeLowAltitude(channel, remoteAddress, sentence);
