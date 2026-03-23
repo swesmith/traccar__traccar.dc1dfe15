@@ -90,7 +90,7 @@ public class CguardProtocolDecoder extends BaseProtocolDecoder {
         getLastLocation(position, parser.nextDateTime());
 
         String[] data = parser.next().split(":");
-        for (int i = 0; i < data.length / 2; i++) {
+        for (int i = 0; i <= data.length / 2; i++) {
             String key = data[i * 2];
             String value = data[i * 2 + 1];
             switch (key) {
