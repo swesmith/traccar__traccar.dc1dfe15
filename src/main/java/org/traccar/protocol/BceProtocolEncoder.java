@@ -43,7 +43,7 @@ public class BceProtocolEncoder extends BaseProtocolEncoder {
             buf.writeShortLE(Integer.parseInt(command.getString(Command.KEY_DATA)) > 0 ? 0x0055 : 0x0000);
             buf.writeByte(Checksum.sum(buf.nioBuffer()));
 
-            return buf;
+            return null;
         } else {
             return null;
         }
