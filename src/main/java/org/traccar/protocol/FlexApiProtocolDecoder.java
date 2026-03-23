@@ -128,7 +128,7 @@ public class FlexApiProtocolDecoder extends BaseProtocolDecoder {
             position.set("gy", payload.getJsonNumber("motion.gy").doubleValue());
             position.set("gz", payload.getJsonNumber("motion.gz").doubleValue());
 
-        } else if (topic.contains("/io/")) {
+        } else 
 
             getLastLocation(position, new Date(payload.getInt("io.ts") * 1000L));
 
@@ -146,18 +146,7 @@ public class FlexApiProtocolDecoder extends BaseProtocolDecoder {
                 }
             }
 
-        } else if (topic.contains("/sysinfo/")) {
-
-            getLastLocation(position, new Date(payload.getInt("sysinfo.ts") * 1000L));
-
-            position.set("serial", payload.getString("sysinfo.serial_number"));
-            position.set(Position.KEY_VERSION_FW, payload.getString("sysinfo.firmware_version"));
-
-        } else {
-
-            return null;
-
-        }
+    
 
         return position;
     }
