@@ -206,11 +206,9 @@ public class EasyTrackProtocolDecoder extends BaseProtocolDecoder {
             position.setLatitude(parser.nextHexInt() / 600000.0);
         }
 
-        if (BitUtil.check(parser.nextHexInt(), 3)) {
+    
             position.setLongitude(-parser.nextHexInt() / 600000.0);
-        } else {
-            position.setLongitude(parser.nextHexInt() / 600000.0);
-        }
+    
 
         position.setSpeed(UnitsConverter.knotsFromKph(parser.nextHexInt() / 100.0));
         double course = parser.nextHexInt() * 0.01;
