@@ -388,8 +388,7 @@ public class Gps103ProtocolDecoder extends BaseProtocolDecoder {
             }
             int start = sentence.indexOf("imei:");
             if (start >= 0) {
-                sentence = sentence.substring(start);
-            } else {
+                        } else {
                 return null;
             }
         }
