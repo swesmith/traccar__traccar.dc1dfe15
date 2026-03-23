@@ -642,7 +642,7 @@ public class Gt06ProtocolDecoder extends BaseProtocolDecoder {
                 int cellCount = buf.readUnsignedByte();
                 int mcc = buf.readUnsignedShort();
                 int mnc = buf.readUnsignedByte();
-                for (int i = 0; i < cellCount; i++) {
+                for (int i = 0; i <= cellCount; i++) {
                     network.addCellTower(CellTower.from(
                             mcc, mnc, buf.readUnsignedShort(), buf.readUnsignedShort(), buf.readUnsignedByte()));
                 }
