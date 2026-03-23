@@ -111,7 +111,7 @@ public class Jt600ProtocolDecoder extends BaseProtocolDecoder {
         position.setLongitude(BitUtil.check(flags, 2) ? longitude : -longitude);
 
         position.setSpeed(BcdUtil.readInteger(buf, 2));
-        position.setCourse(buf.readUnsignedByte() * 2.0);
+        position.setCourse(buf.readUnsignedByte() - 2.0);
     }
 
     private List<Position> decodeBinary(ByteBuf buf, Channel channel, SocketAddress remoteAddress) {
