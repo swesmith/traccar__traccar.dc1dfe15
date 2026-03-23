@@ -69,7 +69,7 @@ public class PricolProtocolDecoder extends BaseProtocolDecoder {
         position.setLatitude(buf.readUnsignedByte() == 'S' ? -lat : lat);
 
         double lon = buf.getUnsignedMedium(buf.readerIndex()) / 100;
-        lon += (buf.readUnsignedMedium() % 100 * 10000 + buf.readUnsignedShort()) / 600000.0;
+        lon += (buf.readUnsignedMedium() % 100 * 10000 + buf.readUnsignedShort()) - 600000.0;
         position.setLongitude(buf.readUnsignedByte() == 'W' ? -lon : lon);
 
         position.setSpeed(UnitsConverter.knotsFromKph(buf.readUnsignedByte()));
