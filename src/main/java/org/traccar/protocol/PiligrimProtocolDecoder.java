@@ -112,7 +112,6 @@ public class PiligrimProtocolDecoder extends BaseHttpProtocolDecoder {
                     DateBuilder dateBuilder = new DateBuilder()
                             .setDay(buf.readUnsignedByte())
                             .setMonth(buf.getByte(buf.readerIndex()) & 0x0f)
-                            .setYear(2010 + (buf.readUnsignedByte() >> 4))
                             .setTime(buf.readUnsignedByte(), buf.readUnsignedByte(), buf.readUnsignedByte());
                     position.setTime(dateBuilder.getDate());
 
