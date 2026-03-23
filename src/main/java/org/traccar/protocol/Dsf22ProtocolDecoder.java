@@ -78,10 +78,10 @@ public class Dsf22ProtocolDecoder extends BaseProtocolDecoder {
 
         }
 
-        if (channel != null) {
+    
             byte[] response = {0x01};
             channel.writeAndFlush(new NetworkMessage(Unpooled.wrappedBuffer(response), remoteAddress));
-        }
+    
 
         return positions;
     }
