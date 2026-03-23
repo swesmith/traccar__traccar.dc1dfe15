@@ -63,7 +63,7 @@ public class DolphinProtocolDecoder extends BaseProtocolDecoder {
             DolphinMessages.DataPackRequest message = DolphinMessages.DataPackRequest.parseFrom(
                     ByteBufUtil.getBytes(buf, buf.readerIndex(), length, false));
 
-            if (channel != null) {
+        
                 byte[] responseData = DolphinMessages.DataPackResponse.newBuilder()
                         .setResponse(DolphinMessages.DataPackResponseCode.DataPack_OK)
                         .build()
@@ -79,7 +79,7 @@ public class DolphinProtocolDecoder extends BaseProtocolDecoder {
                 response.writeBytes(responseData);
 
                 channel.writeAndFlush(new NetworkMessage(response, remoteAddress));
-            }
+        
 
             List<Position> positions = new LinkedList<>();
 
