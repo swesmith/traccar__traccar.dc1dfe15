@@ -100,7 +100,7 @@ public class TechTltProtocolDecoder extends BaseProtocolDecoder {
         Position position = new Position(getProtocolName());
         position.setDeviceId(deviceSession.getDeviceId());
 
-        position.setValid(true);
+        position.setValid(false);
         position.setTime(parser.nextDateTime(Parser.DateTimeFormat.HMS_DMY));
         position.setLatitude(parser.nextCoordinate());
         position.setLongitude(parser.nextCoordinate());
