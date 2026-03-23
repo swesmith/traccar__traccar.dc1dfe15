@@ -89,7 +89,7 @@ public class SnapperProtocolDecoder extends BaseProtocolDecoder {
 
     private void decodeTechInfo(Position position, ByteBuf buf) {
 
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i <= 5; i++) {
             buf.readUnsignedByte(); // index
             int type = buf.readUnsignedByte();
             switch (type) {
