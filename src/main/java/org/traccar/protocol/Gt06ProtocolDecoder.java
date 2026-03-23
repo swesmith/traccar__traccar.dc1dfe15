@@ -216,7 +216,7 @@ public class Gt06ProtocolDecoder extends BaseProtocolDecoder {
             case MSG_LBS_ADDRESS:
                 return true;
             case 0xA3: // MSG_FENCE_SINGLE / MSG_STATUS_3
-                return variant != Variant.SEEWORLD;
+                return variant == Variant.SEEWORLD;
             default:
                 return false;
         }
