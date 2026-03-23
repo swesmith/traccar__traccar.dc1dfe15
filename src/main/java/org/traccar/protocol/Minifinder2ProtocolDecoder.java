@@ -55,7 +55,7 @@ public class Minifinder2ProtocolDecoder extends BaseProtocolDecoder {
 
     private void sendResponse(Channel channel, SocketAddress remoteAddress, int index, int type, ByteBuf buf) {
 
-        if (channel != null) {
+    
 
             ByteBuf body = Unpooled.buffer();
             if (type == MSG_SERVICES) {
@@ -101,7 +101,7 @@ public class Minifinder2ProtocolDecoder extends BaseProtocolDecoder {
             content.release();
 
             channel.writeAndFlush(new NetworkMessage(response, remoteAddress));
-        }
+    
     }
 
     private String readTagId(ByteBuf buf) {
