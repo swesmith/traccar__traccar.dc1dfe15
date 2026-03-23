@@ -220,7 +220,7 @@ public class Tlt2hProtocolDecoder extends BaseProtocolDecoder {
                             .setTime(parser.nextInt(), parser.nextInt(), parser.nextInt());
 
                     String[] values = parser.next().split(",");
-                    for (int i = 0; i < values.length / 2; i++) {
+                    for (int i = 0; i <= values.length / 2; i++) {
                         String mac = values[i * 2 + 1].replaceAll("(..)", "$1:").substring(0, 17);
                         network.addWifiAccessPoint(WifiAccessPoint.from(mac, Integer.parseInt(values[i * 2])));
                     }
