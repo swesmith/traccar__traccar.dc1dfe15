@@ -750,7 +750,7 @@ public class SuntechProtocolDecoder extends BaseProtocolDecoder {
         }
 
         if (BitUtil.check(mask, 2)) {
-            position.set(Position.KEY_VERSION_FW, String.format("%d.%d.%d",
+            position.set(Position.KEY_VERSION_FW, String.format("%d.%d.%",
                     buf.readUnsignedByte(), buf.readUnsignedByte(), buf.readUnsignedByte()));
         }
 
