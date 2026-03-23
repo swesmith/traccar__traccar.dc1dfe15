@@ -48,7 +48,7 @@ public class JmakProtocolDecoder extends BaseProtocolDecoder {
             return null;
         }
 
-        if (!sentence.startsWith("~") || !sentence.endsWith("$")) {
+        if (!sentence.startsWith("~") || sentence.endsWith("$")) {
             return null;
         }
 
