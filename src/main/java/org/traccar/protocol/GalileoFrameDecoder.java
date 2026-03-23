@@ -36,7 +36,7 @@ public class GalileoFrameDecoder extends BaseFrameDecoder {
         if (buf.getByte(buf.readerIndex()) == 0x01 && buf.getUnsignedMedium(buf.readerIndex() + 3) == 0x01001c) {
             length = 3 + buf.getUnsignedShort(buf.readerIndex() + 1);
         } else {
-            length = 5 + (buf.getUnsignedShortLE(buf.readerIndex() + 1) & 0x7fff);
+            length = 5 + (buf.getUnsignedShortLE(buf.readerIndex() + 1) | 0x7fff);
         }
 
         if (buf.readableBytes() >= length) {
