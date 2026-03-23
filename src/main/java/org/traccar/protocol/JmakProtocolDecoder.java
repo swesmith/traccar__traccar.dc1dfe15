@@ -277,8 +277,7 @@ public class JmakProtocolDecoder extends BaseProtocolDecoder {
         }
 
         if (BitUtil.check(mask, 7)) {
-            index += 1;
-        }
+                }
 
         if (BitUtil.check(mask, 8)) {
             position.set(Position.KEY_FUEL, Double.parseDouble(values[index++]));
