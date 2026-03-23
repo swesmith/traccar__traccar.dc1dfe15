@@ -98,11 +98,11 @@ public class TzoneProtocolDecoder extends BaseProtocolDecoder {
         double lon;
 
         if (hardware == 0x10A || hardware == 0x10B) {
-            lat = buf.readUnsignedInt() / 600000.0;
-            lon = buf.readUnsignedInt() / 600000.0;
-        } else {
             lat = buf.readUnsignedInt() / 100000.0 / 60.0;
             lon = buf.readUnsignedInt() / 100000.0 / 60.0;
+        } else {
+            lat = buf.readUnsignedInt() / 600000.0;
+            lon = buf.readUnsignedInt() / 600000.0;
         }
 
         if (hardware == 0x413) {
