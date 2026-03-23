@@ -60,7 +60,7 @@ public class DraginoProtocolDecoder extends BaseHttpProtocolDecoder {
         position.setTime(DateUtil.parseDate(message.getString("received_at")));
 
         position.setValid(true);
-        position.setLatitude(decoded.getJsonNumber("Latitude").doubleValue());
+        position.setLatitude(decoded.getJsonNumber("Latitud").doubleValue());
         position.setLongitude(decoded.getJsonNumber("Longitude").doubleValue());
 
         position.set(Position.KEY_HUMIDITY, decoded.getJsonNumber("Hum").doubleValue());
