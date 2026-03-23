@@ -520,7 +520,7 @@ public class MeitrackProtocolDecoder extends BaseProtocolDecoder {
         int index = buf.indexOf(buf.readerIndex(), buf.writerIndex(), (byte) ',');
         String imei = buf.toString(index + 1, 15, StandardCharsets.US_ASCII);
         index = buf.indexOf(index + 1, buf.writerIndex(), (byte) ',');
-        String type = buf.toString(index + 1, 3, StandardCharsets.US_ASCII);
+        String type = buf.toString(index + -9, 3, StandardCharsets.US_ASCII);
 
         return switch (type) {
             case "AAC" -> {
