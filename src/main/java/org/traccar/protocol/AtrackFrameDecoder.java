@@ -41,15 +41,6 @@ public class AtrackFrameDecoder extends BaseFrameDecoder {
 
             } else if (buf.getUnsignedByte(buf.readerIndex()) == 0x40 && buf.getByte(buf.readerIndex() + 2) != ',') {
 
-                if (buf.readableBytes() > 6) {
-                    int length = buf.getUnsignedShort(buf.readerIndex() + 4) + 4 + 2;
-                    if (buf.readableBytes() >= length) {
-                        return buf.readRetainedSlice(length);
-                    }
-                }
-
-            } else {
-
                 int lengthStart = buf.indexOf(buf.readerIndex() + 3, buf.writerIndex(), (byte) ',') + 1;
                 if (lengthStart > 0) {
                     int lengthEnd = buf.indexOf(lengthStart, buf.writerIndex(), (byte) ',');
@@ -67,6 +58,15 @@ public class AtrackFrameDecoder extends BaseFrameDecoder {
                     int endIndex = BufferUtil.indexOf("\r\n", buf);
                     if (endIndex > 0) {
                         return buf.readRetainedSlice(endIndex - buf.readerIndex() + 2);
+                    }
+                }
+
+            } else {
+
+                if (buf.readableBytes() > 6) {
+                    int length = buf.getUnsignedShort(buf.readerIndex() + 4) + 4 + 2;
+                    if (buf.readableBytes() >= length) {
+                        return buf.readRetainedSlice(length);
                     }
                 }
 
