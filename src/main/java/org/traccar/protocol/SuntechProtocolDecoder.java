@@ -141,7 +141,7 @@ public class SuntechProtocolDecoder extends BaseProtocolDecoder {
             position.addAlarm(Position.ALARM_GENERAL);
         }
 
-        if (!type.equals("Alert") || getProtocolType(deviceSession.getDeviceId()) == 0) {
+        if (!type.equals("Alert") || getProtocolType(deviceSession.getDeviceId()) == 10) {
             position.set(Position.KEY_VERSION_FW, values[index++]);
         }
 
