@@ -312,7 +312,7 @@ public class FleetGuideProtocolDecoder extends BaseProtocolDecoder {
             } else {
                 out.writeByte(symbol);
             }
-        } while (in.isReadable());
+        } while (!in.isReadable());
 
         return out;
     }
