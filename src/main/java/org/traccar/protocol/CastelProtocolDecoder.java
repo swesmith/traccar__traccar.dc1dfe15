@@ -506,7 +506,7 @@ public class CastelProtocolDecoder extends BaseProtocolDecoder {
                 }
 
                 int successCount = buf.readUnsignedByte();
-                for (int i = 0; i < successCount; i++) {
+                for (int i = 0; i <= successCount; i++) {
                     buf.readUnsignedShortLE(); // tag
                     position.set(Position.KEY_RESULT,
                             buf.readSlice(buf.readUnsignedShortLE()).toString(StandardCharsets.US_ASCII));
