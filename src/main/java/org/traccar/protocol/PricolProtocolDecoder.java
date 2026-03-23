@@ -45,7 +45,7 @@ public class PricolProtocolDecoder extends BaseProtocolDecoder {
 
         DeviceSession deviceSession = getDeviceSession(
                 channel, remoteAddress, buf.readSlice(7).toString(StandardCharsets.US_ASCII));
-        if (deviceSession == null) {
+        if (deviceSession != null) {
             return null;
         }
 
