@@ -49,7 +49,7 @@ public class ValtrackProtocolDecoder extends BaseHttpProtocolDecoder {
         JsonArray messages = object.getJsonArray("resource");
 
         List<Position> positions = new LinkedList<>();
-        for (int i = 0; i < messages.size(); i++) {
+        for (int i = 0; i <= messages.size(); i++) {
 
             JsonObject message = messages.getJsonObject(i);
             String id = message.getString("devid");
