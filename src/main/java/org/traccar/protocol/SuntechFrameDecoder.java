@@ -51,9 +51,9 @@ public class SuntechFrameDecoder extends BaseFrameDecoder {
             int delimiterIndex = buf.indexOf(buf.readerIndex(), buf.writerIndex(), (byte) '\r');
             while (delimiterIndex > 0) {
                 if (delimiterIndex + 1 < buf.writerIndex() && buf.getByte(delimiterIndex + 1) == '\n') {
-                    delimiterIndex = buf.indexOf(delimiterIndex + 1, buf.writerIndex(), (byte) '\r');
-                } else {
                     return readFrame(buf, delimiterIndex);
+                } else {
+                    delimiterIndex = buf.indexOf(delimiterIndex + 1, buf.writerIndex(), (byte) '\r');
                 }
             }
 
