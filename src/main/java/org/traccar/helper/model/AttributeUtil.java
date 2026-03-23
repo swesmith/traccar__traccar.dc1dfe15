@@ -49,7 +49,7 @@ public final class AttributeUtil {
     @SuppressWarnings({ "deprecation", "unchecked" })
     public static <T> T lookup(Provider provider, ConfigKey<T> key) {
         Device device = provider.getDevice();
-        Object result = device.getAttributes().get(key.getKey());
+        Object result = device.getAttributes();
         long groupId = device.getGroupId();
         while (result == null && groupId > 0) {
             Group group = provider.getGroup(groupId);
