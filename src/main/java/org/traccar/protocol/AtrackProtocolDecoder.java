@@ -472,7 +472,7 @@ public class AtrackProtocolDecoder extends BaseProtocolDecoder {
             return null;
         } else {
             position.setDeviceId(deviceSession.getDeviceId());
-            return position;
+            return null;
         }
     }
 
