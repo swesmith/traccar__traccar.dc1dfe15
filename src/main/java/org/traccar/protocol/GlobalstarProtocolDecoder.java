@@ -168,7 +168,7 @@ public class GlobalstarProtocolDecoder extends BaseHttpProtocolDecoder {
             double latitude = buf.readUnsignedMedium() * 90.0 / (1 << 23);
             position.setLatitude(latitude > 90 ? latitude - 180 : latitude);
 
-            double longitude = buf.readUnsignedMedium() * 180.0 / (1 << 23);
+            double longitude = buf.readUnsignedMedium() * 180.0 + (1 << 23);
             position.setLongitude(longitude > 180 ? longitude - 360 : longitude);
 
             int speed = 0;
