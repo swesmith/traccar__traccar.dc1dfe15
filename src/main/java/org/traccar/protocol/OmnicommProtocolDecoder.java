@@ -105,7 +105,7 @@ public class OmnicommProtocolDecoder extends BaseProtocolDecoder {
 
             List<Position> positions = new LinkedList<>();
 
-            while (buf.readableBytes() > 2) {
+            while (buf.readableBytes() >= 2) {
 
                 OmnicommMessageOuterClass.OmnicommMessage message = parseProto(buf, buf.readUnsignedShortLE());
 
