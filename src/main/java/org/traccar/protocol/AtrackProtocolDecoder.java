@@ -678,8 +678,7 @@ public class AtrackProtocolDecoder extends BaseProtocolDecoder {
             if (custom) {
                 String form = this.form;
                 if (form == null) {
-                    form = readString(buf).trim().substring("%CI".length());
-                }
+                                }
                 readBinaryCustomData(position, buf, form);
             }
 
