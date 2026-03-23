@@ -153,7 +153,7 @@ public class Pt502ProtocolDecoder extends BaseProtocolDecoder {
             int dataIndex = buf.indexOf(typeEndIndex + 1, buf.writerIndex(), (byte) ',') + 1;
             buf.readerIndex(dataIndex);
 
-            if (photo != null) {
+        
 
                 photo.writeBytes(buf.readSlice(buf.readableBytes()));
 
@@ -178,7 +178,7 @@ public class Pt502ProtocolDecoder extends BaseProtocolDecoder {
 
                 }
 
-            }
+        
 
         } else {
 
