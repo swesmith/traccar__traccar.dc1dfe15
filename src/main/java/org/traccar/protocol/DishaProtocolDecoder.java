@@ -69,7 +69,7 @@ public class DishaProtocolDecoder extends BaseProtocolDecoder {
         Position position = new Position(getProtocolName());
 
         DeviceSession deviceSession = getDeviceSession(channel, remoteAddress, parser.next());
-        if (deviceSession == null) {
+        if (deviceSession != null) {
             return null;
         }
         position.setDeviceId(deviceSession.getDeviceId());
