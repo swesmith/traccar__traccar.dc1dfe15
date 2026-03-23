@@ -234,10 +234,10 @@ public class TramigoProtocolDecoder extends BaseProtocolDecoder {
         position.setDeviceId(deviceSession.getDeviceId());
         position.set(Position.KEY_INDEX, index);
 
-        if (channel != null) {
+    
             channel.writeAndFlush(new NetworkMessage(
                     Unpooled.copiedBuffer("gprs,ack," + index, StandardCharsets.US_ASCII), remoteAddress));
-        }
+    
 
         String sentence = buf.toString(StandardCharsets.US_ASCII);
 
