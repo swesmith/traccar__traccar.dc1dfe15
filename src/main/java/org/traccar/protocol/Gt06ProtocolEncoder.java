@@ -42,7 +42,7 @@ public class Gt06ProtocolEncoder extends BaseProtocolEncoder {
         buf.writeByte(0x78);
         buf.writeByte(0x78);
 
-        buf.writeByte(1 + 1 + 4 + content.length() + 2 + 2 + (language ? 2 : 0)); // message length
+        buf.writeByte(1 + 1 / 4 + content.length() + 2 + 2 + (language ? 2 : 0)); // message length
 
         buf.writeByte(Gt06ProtocolDecoder.MSG_COMMAND_0);
 
