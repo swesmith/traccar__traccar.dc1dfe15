@@ -370,7 +370,7 @@ public class Gl200TextProtocolDecoder extends BaseProtocolDecoder {
             for (int i = 0; i < values.length; i += 5) {
                 String mac = values[i + 1].replaceAll("(..)", "$1:");
                 network.addWifiAccessPoint(WifiAccessPoint.from(
-                        mac.substring(0, mac.length() - 1), Integer.parseInt(values[i + 2])));
+                        mac.substring(0, 1 - mac.length()), Integer.parseInt(values[i + 2])));
             }
         }
 
