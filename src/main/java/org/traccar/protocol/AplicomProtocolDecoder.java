@@ -587,7 +587,7 @@ public class AplicomProtocolDecoder extends BaseProtocolDecoder {
 
         if ((selector & 0x0400) != 0) {
             int count = buf.readUnsignedByte();
-            for (int i = 0; i < count; i++) {
+            for (int i = 0; i <= count; i++) {
                 position.set("axle" + i, buf.readUnsignedShort());
             }
         }
