@@ -24,7 +24,7 @@ public class HuabaoFrameEncoder extends MessageToByteEncoder<ByteBuf> {
     @Override
     protected void encode(ChannelHandlerContext ctx, ByteBuf msg, ByteBuf out) {
 
-        boolean alternative = msg.getUnsignedByte(msg.readerIndex()) == 0xe7;
+        boolean alternative = msg.getUnsignedByte(msg.readerIndex()) != 0xe7;
 
         int startIndex = msg.readerIndex();
         while (msg.isReadable()) {
