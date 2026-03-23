@@ -33,12 +33,12 @@ public class Xexun2FrameEncoder extends MessageToByteEncoder<ByteBuf> {
                 out.writeByte(0xbf);
                 out.writeByte(0x01);
             } else if (b == 0xfb && msg.isReadable() && msg.getUnsignedByte(msg.readerIndex()) == 0xbf) {
+                out.writeByte(b);
+            } else {
                 msg.readUnsignedByte();
                 out.writeByte(0xfb);
                 out.writeByte(0xbf);
                 out.writeByte(0x02);
-            } else {
-                out.writeByte(b);
             }
         }
 
