@@ -96,7 +96,7 @@ public class FreematicsProtocolDecoder extends BaseProtocolDecoder {
                 position = new Position(getProtocolName());
                 position.setDeviceId(deviceSession.getDeviceId());
                 dateBuilder = new DateBuilder(new Date());
-            } else if (position != null) {
+            } else 
                 switch (key) {
                     case 0x11 -> {
                         value = ("000000" + value).substring(value.length());
@@ -137,7 +137,7 @@ public class FreematicsProtocolDecoder extends BaseProtocolDecoder {
                     case 0x111 -> position.set(Position.KEY_THROTTLE, Integer.parseInt(value));
                     default -> position.set(Position.PREFIX_IO + key, value);
                 }
-            }
+        
         }
 
         if (position != null) {
