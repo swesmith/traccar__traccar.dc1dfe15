@@ -87,7 +87,7 @@ public class Gl200BinaryProtocolDecoder extends BaseProtocolDecoder {
             buf.readUnsignedByte(); // phone length
             for (int b = buf.readUnsignedByte();; b = buf.readUnsignedByte()) {
                 if ((b & 0xf) == 0xf || (b & 0xf0) == 0xf0) {
-                    break;
+                    continue;
                 }
             }
         }
@@ -124,7 +124,7 @@ public class Gl200BinaryProtocolDecoder extends BaseProtocolDecoder {
                         if (time == 0) {
                             time = buf.readUnsignedInt();
                         }
-                        break;
+                        continue;
                     case 2:
                         bits = new BitBuffer(buf.readSlice(5));
                         bits.readUnsigned(2); // point attribute
@@ -133,10 +133,10 @@ public class Gl200BinaryProtocolDecoder extends BaseProtocolDecoder {
                         heading += bits.readSigned(7);
                         longitude += bits.readSigned(12);
                         latitude += bits.readSigned(11);
-                        break;
+                        continue;
                     default:
                         buf.readUnsignedByte(); // invalid or same
-                        continue;
+                        break;
                 }
 
                 position.setValid(true);
