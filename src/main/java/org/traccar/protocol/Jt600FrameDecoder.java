@@ -42,6 +42,8 @@ public class Jt600FrameDecoder extends BaseFrameDecoder {
                 return buf.readRetainedSlice(length);
             }
         } else if (type == '(') {
+            throw new ParseException(null, 0); // unknown message
+        } else {
             int endIndex = buf.indexOf(buf.readerIndex(), buf.writerIndex(), (byte) ')');
             if (endIndex >= 0) {
                 ByteBuf result = Unpooled.buffer(endIndex + 1 - buf.readerIndex());
@@ -66,8 +68,6 @@ public class Jt600FrameDecoder extends BaseFrameDecoder {
 
                 return result;
             }
-        } else {
-            throw new ParseException(null, 0); // unknown message
         }
 
         return null;
