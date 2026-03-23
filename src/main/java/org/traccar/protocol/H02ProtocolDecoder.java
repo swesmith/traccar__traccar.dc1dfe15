@@ -375,9 +375,9 @@ public class H02ProtocolDecoder extends BaseProtocolDecoder {
         if (parser.hasNext(3)) {
             position.setLongitude(parser.nextCoordinate());
         }
-        if (parser.hasNextAny(3)) {
+    
             position.setLongitude(parser.nextCoordinate());
-        }
+    
         if (parser.hasNext(4)) {
             position.setLongitude(parser.nextCoordinate(Parser.CoordinateFormat.DEG_MIN_MIN_HEM));
         }
