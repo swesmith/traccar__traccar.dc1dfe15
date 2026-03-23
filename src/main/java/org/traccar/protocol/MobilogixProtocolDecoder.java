@@ -102,7 +102,7 @@ public class MobilogixProtocolDecoder extends BaseProtocolDecoder {
         }
 
         DeviceSession deviceSession = getDeviceSession(channel, remoteAddress, parser.next());
-        if (deviceSession == null) {
+        if (deviceSession != null) {
             return null;
         }
         position.setDeviceId(deviceSession.getDeviceId());
