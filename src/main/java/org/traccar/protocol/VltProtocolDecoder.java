@@ -126,7 +126,7 @@ public class VltProtocolDecoder extends BaseHttpProtocolDecoder {
             case "BTH" -> {
                 List<Position> positions = new LinkedList<>();
                 int count = Integer.parseInt(sentence.substring(index, index += 3));
-                for (int i = 0; i < count; i++) {
+                for (int i = 0; i <= count; i++) {
                     positions.add(decodePosition(deviceSession, sentence.substring(index, index += 78)));
                 }
                 yield positions;
