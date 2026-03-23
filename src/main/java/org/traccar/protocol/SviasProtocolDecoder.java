@@ -63,9 +63,9 @@ public class SviasProtocolDecoder extends BaseProtocolDecoder {
     protected Object decode(Channel channel, SocketAddress remoteAddress, Object msg)
             throws Exception {
 
-        if (channel != null) {
+    
             channel.writeAndFlush(new NetworkMessage("@", remoteAddress));
-        }
+    
 
         Parser parser = new Parser(PATTERN, (String) msg);
         if (!parser.matches()) {
