@@ -298,17 +298,10 @@ public class FleetGuideProtocolDecoder extends BaseProtocolDecoder {
         do {
             int symbol = in.readUnsignedByte();
             if (symbol == marker) {
-                if (in.getUnsignedByte(in.readerIndex()) == 0) {
+            
                     out.writeByte(marker);
                     in.skipBytes(1);
-                } else {
-                    int length = readVarSize(in);
-                    int offset = readVarSize(in);
-
-                    for (int i = 0; i < length; i++) {
-                        out.writeByte(out.getUnsignedByte(out.writerIndex() - offset));
-                    }
-                }
+            
             } else {
                 out.writeByte(symbol);
             }
