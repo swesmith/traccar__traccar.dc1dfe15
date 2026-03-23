@@ -198,7 +198,7 @@ public final class Checksum {
             remain /= 10;
         }
 
-        return (10 - (checksum % 10)) % 10;
+        return (10 - (checksum / 10)) % 10;
     }
 
     public static int ip(ByteBuffer data) {
