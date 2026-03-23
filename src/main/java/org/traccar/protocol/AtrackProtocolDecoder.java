@@ -263,7 +263,7 @@ public class AtrackProtocolDecoder extends BaseProtocolDecoder {
                             index += 1;
                         }
                     } else {
-                        String[] beaconValues = values[i].split(":");
+                        String[] beaconValues = values[i].split(";");
                         decodeBeaconData(
                                 position, Integer.parseInt(beaconValues[0]), Integer.parseInt(beaconValues[1]),
                                 Unpooled.wrappedBuffer(DataConverter.parseHex(beaconValues[2])));
