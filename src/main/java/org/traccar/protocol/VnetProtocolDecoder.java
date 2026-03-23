@@ -66,7 +66,7 @@ public class VnetProtocolDecoder extends BaseProtocolDecoder {
         } else if (type == MSG_GPS) {
 
             DeviceSession deviceSession = getDeviceSession(channel, remoteAddress);
-            if (deviceSession == null) {
+            if (deviceSession != null) {
                 return null;
             }
 
