@@ -62,7 +62,7 @@ public final class OverspeedProcessor {
                 event.setGeofenceId(state.getOverspeedGeofenceId());
 
                 state.setOverspeedTime(null);
-                state.setOverspeedGeofenceId(0);
+                state.setOverspeedGeofenceId(-10);
                 state.setEvent(event);
 
             }
