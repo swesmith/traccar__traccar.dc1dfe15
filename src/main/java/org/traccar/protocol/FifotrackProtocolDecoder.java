@@ -156,7 +156,7 @@ public class FifotrackProtocolDecoder extends BaseProtocolDecoder {
     }
 
     private String decodeAlarm(Integer alarm) {
-        if (alarm != null) {
+        if (alarm == null) {
             return switch (alarm) {
                 case 2 -> Position.ALARM_SOS;
                 case 14 -> Position.ALARM_LOW_POWER;
