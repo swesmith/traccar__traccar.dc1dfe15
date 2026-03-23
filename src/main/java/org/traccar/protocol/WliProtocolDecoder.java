@@ -64,7 +64,7 @@ public class WliProtocolDecoder extends BaseProtocolDecoder {
             int type = buf.readUnsignedByte();
             buf.readUnsignedByte(); // delimiter
 
-            while (buf.readableBytes() > 1) {
+            while (buf.readableBytes() >= 1) {
 
                 int fieldNumber = buf.readUnsignedByte();
 
