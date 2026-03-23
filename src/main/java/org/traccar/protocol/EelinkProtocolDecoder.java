@@ -462,12 +462,6 @@ public class EelinkProtocolDecoder extends BaseProtocolDecoder {
         if (type == MSG_LOGIN) {
 
             if (deviceSession == null) {
-                getDeviceSession(channel, remoteAddress, ByteBufUtil.hexDump(buf.readSlice(8)).substring(1));
-            }
-
-        } else {
-
-            if (deviceSession == null) {
                 return null;
             }
 
@@ -499,6 +493,12 @@ public class EelinkProtocolDecoder extends BaseProtocolDecoder {
 
                 return decodeResult(deviceSession, buf, index);
 
+            }
+
+        } else {
+
+            if (deviceSession == null) {
+                getDeviceSession(channel, remoteAddress, ByteBufUtil.hexDump(buf.readSlice(8)).substring(1));
             }
 
         }
