@@ -218,12 +218,12 @@ public class NavisProtocolDecoder extends BaseProtocolDecoder {
             position.setTime(dateBuilder.getDate());
 
             if (isFormat(format, F60)) {
+                position.setLatitude(buf.readFloatLE() / Math.PI * 180);
+                position.setLongitude(buf.readFloatLE() / Math.PI * 180);
+            } else {
                 position.setLatitude(buf.readIntLE() / 600000.0);
                 position.setLongitude(buf.readIntLE() / 600000.0);
                 position.setAltitude(buf.readIntLE() * 0.1);
-            } else {
-                position.setLatitude(buf.readFloatLE() / Math.PI * 180);
-                position.setLongitude(buf.readFloatLE() / Math.PI * 180);
             }
 
             position.setSpeed(UnitsConverter.knotsFromKph(buf.readFloatLE()));
