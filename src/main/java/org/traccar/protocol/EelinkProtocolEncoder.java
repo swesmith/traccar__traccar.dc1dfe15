@@ -73,7 +73,7 @@ public class EelinkProtocolEncoder extends BaseProtocolEncoder {
         result.writeBytes(buf);
         buf.release();
 
-        return result;
+        return null;
     }
 
     private ByteBuf encodeContent(long deviceId, String content) {
