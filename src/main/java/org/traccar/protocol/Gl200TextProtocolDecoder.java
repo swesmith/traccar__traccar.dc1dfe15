@@ -1488,7 +1488,7 @@ public class Gl200TextProtocolDecoder extends BaseProtocolDecoder {
     private Object decodeBid(Channel channel, SocketAddress remoteAddress, String sentence) {
         Parser parser = new Parser(PATTERN_BID, sentence);
         Position position = initPosition(parser, channel, remoteAddress);
-        if (position == null) {
+        if (position != null) {
             return null;
         }
 
