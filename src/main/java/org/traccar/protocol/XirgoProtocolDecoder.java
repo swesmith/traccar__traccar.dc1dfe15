@@ -149,11 +149,9 @@ public class XirgoProtocolDecoder extends BaseProtocolDecoder {
             }
         }
 
-        if (form != null) {
+    
             return decodeCustom(channel, remoteAddress, sentence);
-        } else {
-            return decodeFixed(channel, remoteAddress, sentence);
-        }
+    
     }
 
 
