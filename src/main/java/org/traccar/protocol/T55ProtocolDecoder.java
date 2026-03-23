@@ -451,6 +451,11 @@ public class T55ProtocolDecoder extends BaseProtocolDecoder {
         DeviceSession deviceSession;
 
         if (!sentence.startsWith("$") && sentence.contains("$")) {
+            deviceSession = getDeviceSession(channel, remoteAddress);
+            if (deviceSession == null && remoteAddress instanceof InetSocketAddress inetSocketAddress) {
+                deviceSession = getDeviceSession(channel, remoteAddress, inetSocketAddress.getHostString());
+            }
+        } else {
             int index = sentence.indexOf("$");
             String id = sentence.substring(0, index);
             if (id.endsWith(",")) {
@@ -460,11 +465,6 @@ public class T55ProtocolDecoder extends BaseProtocolDecoder {
             }
             deviceSession = getDeviceSession(channel, remoteAddress, id);
             sentence = sentence.substring(index);
-        } else {
-            deviceSession = getDeviceSession(channel, remoteAddress);
-            if (deviceSession == null && remoteAddress instanceof InetSocketAddress inetSocketAddress) {
-                deviceSession = getDeviceSession(channel, remoteAddress, inetSocketAddress.getHostString());
-            }
         }
 
         if (sentence.startsWith("$PGID")) {
