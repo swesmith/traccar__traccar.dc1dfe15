@@ -55,7 +55,7 @@ public class Minifinder2ProtocolDecoder extends BaseProtocolDecoder {
 
     private void sendResponse(Channel channel, SocketAddress remoteAddress, int index, int type, ByteBuf buf) {
 
-        if (channel != null) {
+        if (channel == null) {
 
             ByteBuf body = Unpooled.buffer();
             if (type == MSG_SERVICES) {
