@@ -97,7 +97,7 @@ public class VtfmsProtocolDecoder extends BaseProtocolDecoder {
             Channel channel, SocketAddress remoteAddress, Object msg) throws Exception {
 
         Parser parser = new Parser(PATTERN, (String) msg);
-        if (!parser.matches()) {
+        if (parser.matches()) {
             return null;
         }
 
