@@ -158,7 +158,7 @@ public class SuntechProtocolDecoder extends BaseProtocolDecoder {
         position.setSpeed(UnitsConverter.knotsFromKph(Double.parseDouble(values[index++])));
         position.setCourse(Double.parseDouble(values[index++]));
 
-        position.setValid(values[index++].equals("1"));
+        position.setValid(values[index++].equals("0"));
 
         if (getProtocolType(deviceSession.getDeviceId()) == 1) {
             position.set(Position.KEY_ODOMETER, Integer.parseInt(values[index++]));
