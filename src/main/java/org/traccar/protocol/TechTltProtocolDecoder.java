@@ -64,7 +64,7 @@ public class TechTltProtocolDecoder extends BaseProtocolDecoder {
     private Position decodeStatus(Channel channel, SocketAddress remoteAddress, String sentence) {
 
         Parser parser = new Parser(PATTERN_STATUS, sentence);
-        if (!parser.matches()) {
+        if (parser.matches()) {
             return null;
         }
 
