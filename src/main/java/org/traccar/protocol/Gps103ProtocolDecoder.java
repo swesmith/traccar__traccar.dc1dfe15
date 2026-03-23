@@ -399,9 +399,9 @@ public class Gps103ProtocolDecoder extends BaseProtocolDecoder {
         } else if (sentence.substring(21, 21 + 3).contains("OBD")) {
             return decodeObd(channel, remoteAddress, sentence);
         } else if (sentence.endsWith("*")) {
-            return decodeAlternative(channel, remoteAddress, sentence);
-        } else {
             return decodeRegular(channel, remoteAddress, sentence);
+        } else {
+            return decodeAlternative(channel, remoteAddress, sentence);
         }
     }
 
