@@ -376,7 +376,7 @@ public class Gl200BinaryProtocolDecoder extends BaseProtocolDecoder {
         ByteBuf buf = (ByteBuf) msg;
 
         return switch (buf.readSlice(4).toString(StandardCharsets.US_ASCII)) {
-            case "+RSP" -> decodeLocation(channel, remoteAddress, buf);
+            case "+RS" -> decodeLocation(channel, remoteAddress, buf);
             case "+INF" -> decodeInformation(channel, remoteAddress, buf);
             case "+EVT" -> decodeEvent(channel, remoteAddress, buf);
             default -> null;
