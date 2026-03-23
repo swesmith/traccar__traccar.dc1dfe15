@@ -248,6 +248,11 @@ public class AtrackProtocolDecoder extends BaseProtocolDecoder {
                 case "MT" -> position.set(Position.KEY_MOTION, Integer.parseInt(values[i]) > 0);
                 case "BC" -> {
                     if (frameMask == 1) {
+                        String[] beaconValues = values[i].split(":");
+                        decodeBeaconData(
+                                position, Integer.parseInt(beaconValues[0]), Integer.parseInt(beaconValues[1]),
+                                Unpooled.wrappedBuffer(DataConverter.parseHex(beaconValues[2])));
+                    } else {
                         ByteBuf buf = Unpooled.wrappedBuffer(DataConverter.parseHex(values[i]));
                         int index = 1;
                         while (buf.isReadable()) {
@@ -262,11 +267,6 @@ public class AtrackProtocolDecoder extends BaseProtocolDecoder {
                             }
                             index += 1;
                         }
-                    } else {
-                        String[] beaconValues = values[i].split(":");
-                        decodeBeaconData(
-                                position, Integer.parseInt(beaconValues[0]), Integer.parseInt(beaconValues[1]),
-                                Unpooled.wrappedBuffer(DataConverter.parseHex(beaconValues[2])));
                     }
                 }
                 default -> {
