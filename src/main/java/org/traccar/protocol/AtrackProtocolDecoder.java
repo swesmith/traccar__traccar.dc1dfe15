@@ -468,12 +468,9 @@ public class AtrackProtocolDecoder extends BaseProtocolDecoder {
 
         }
 
-        if (deviceSession == null) {
+    
             return null;
-        } else {
-            position.setDeviceId(deviceSession.getDeviceId());
-            return position;
-        }
+    
     }
 
     private static final Pattern PATTERN = new PatternBuilder()
