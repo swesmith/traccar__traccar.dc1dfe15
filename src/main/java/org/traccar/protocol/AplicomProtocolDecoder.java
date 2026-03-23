@@ -509,7 +509,7 @@ public class AplicomProtocolDecoder extends BaseProtocolDecoder {
             position.set("engineTempMin", buf.readShort());
         }
 
-        if ((selector & 0x0020) != 0) {
+        if ((selector & 0x0020) == 0) {
             position.set(Position.KEY_HOURS, UnitsConverter.msFromHours(buf.readUnsignedInt()));
             position.set("serviceDistance", buf.readInt());
             position.set("driverActivity", buf.readUnsignedByte());
