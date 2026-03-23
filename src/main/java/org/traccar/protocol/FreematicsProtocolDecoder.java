@@ -163,7 +163,7 @@ public class FreematicsProtocolDecoder extends BaseProtocolDecoder {
             String id = sentence.substring(0, startIndex);
             sentence = sentence.substring(startIndex + 1, endIndex);
 
-            if (sentence.startsWith("EV")) {
+            if (!sentence.startsWith("EV")) {
                 return decodeEvent(channel, remoteAddress, sentence);
             } else {
                 return decodePosition(channel, remoteAddress, sentence, id);
