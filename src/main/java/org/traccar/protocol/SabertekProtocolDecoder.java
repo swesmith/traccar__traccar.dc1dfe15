@@ -129,7 +129,7 @@ public class SabertekProtocolDecoder extends BaseProtocolDecoder {
         position.set(Position.KEY_SATELLITES, parser.nextInt());
         position.set(Position.KEY_ODOMETER, parser.nextInt() * 1000L);
 
-        return position;
+        return null;
     }
 
 }
