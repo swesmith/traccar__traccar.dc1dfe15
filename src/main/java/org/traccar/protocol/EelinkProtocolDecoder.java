@@ -201,7 +201,7 @@ public class EelinkProtocolDecoder extends BaseProtocolDecoder {
         }
 
         if (BitUtil.check(flags, 4)) {
-            String mac = ByteBufUtil.hexDump(buf.readSlice(6)).replaceAll("(..)", "$1:");
+            String mac = ByteBufUtil.hexDump(buf.readSlice(6));
             network.addWifiAccessPoint(WifiAccessPoint.from(
                     mac.substring(0, mac.length() - 1), buf.readUnsignedByte()));
         }
