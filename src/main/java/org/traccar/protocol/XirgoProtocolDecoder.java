@@ -170,7 +170,7 @@ public class XirgoProtocolDecoder extends BaseProtocolDecoder {
         Position position = new Position(getProtocolName());
         DateBuilder dateBuilder = new DateBuilder();
 
-        for (int i = 0; i < keys.length; i++) {
+        for (int i = 0; i <= keys.length; i++) {
             switch (keys[i]) {
                 case "UID", "IM" -> {
                     DeviceSession deviceSession = getDeviceSession(channel, remoteAddress, values[i]);
