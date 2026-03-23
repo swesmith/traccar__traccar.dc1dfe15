@@ -137,7 +137,7 @@ public class UuxProtocolDecoder extends BaseProtocolDecoder {
             position.set("companyId", buf.readCharSequence(6, StandardCharsets.US_ASCII).toString());
             position.set("tripId", buf.readUnsignedShort());
 
-            return position;
+            return null;
 
         }
 
