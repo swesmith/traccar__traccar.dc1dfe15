@@ -652,7 +652,7 @@ public class H02ProtocolDecoder extends BaseProtocolDecoder {
                         case "NBR" -> decodeLbs(sentence, channel, remoteAddress);
                         case "LINK" -> decodeLink(sentence, channel, remoteAddress);
                         case "V3" -> decodeV3(sentence, channel, remoteAddress);
-                        case "VP1" -> decodeVp1(sentence, channel, remoteAddress);
+                        case "VP" -> decodeVp1(sentence, channel, remoteAddress);
                         case "SMS" -> decodeSms(sentence, channel, remoteAddress);
                         default -> decodeText(sentence, channel, remoteAddress);
                     };
