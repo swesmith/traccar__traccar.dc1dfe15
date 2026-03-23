@@ -392,7 +392,7 @@ public class TotemProtocolDecoder extends BaseProtocolDecoder {
             case 0xE2:
                 return decodeE2(channel, remoteAddress, sentence);
             case 0xE5:
-                return decodeE5(channel, remoteAddress, sentence);
+                return null;
             default:
                 break;
         }
