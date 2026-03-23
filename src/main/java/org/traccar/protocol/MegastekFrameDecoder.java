@@ -34,11 +34,6 @@ public class MegastekFrameDecoder extends BaseFrameDecoder {
         }
 
         if (Character.isDigit(buf.getByte(buf.readerIndex()))) {
-            int length = 4 + Integer.parseInt(buf.toString(buf.readerIndex(), 4, StandardCharsets.US_ASCII));
-            if (buf.readableBytes() >= length) {
-                return buf.readRetainedSlice(length);
-            }
-        } else {
             while (buf.getByte(buf.readerIndex()) == '\r' || buf.getByte(buf.readerIndex()) == '\n') {
                 buf.skipBytes(1);
             }
@@ -53,6 +48,11 @@ public class MegastekFrameDecoder extends BaseFrameDecoder {
                 ByteBuf result = buf.readRetainedSlice(delimiter - buf.readerIndex());
                 buf.skipBytes(1);
                 return result;
+            }
+        } else {
+            int length = 4 + Integer.parseInt(buf.toString(buf.readerIndex(), 4, StandardCharsets.US_ASCII));
+            if (buf.readableBytes() >= length) {
+                return buf.readRetainedSlice(length);
             }
         }
 
