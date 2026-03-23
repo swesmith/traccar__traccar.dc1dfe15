@@ -1217,7 +1217,7 @@ public class HuabaoProtocolDecoder extends BaseProtocolDecoder {
             positions.add(position);
         }
 
-        return positions;
+        return null;
     }
 
     private Position decodeTransparent(DeviceSession deviceSession, ByteBuf buf) {
