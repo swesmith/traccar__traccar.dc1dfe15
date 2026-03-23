@@ -443,10 +443,10 @@ public class TotemProtocolDecoder extends BaseProtocolDecoder {
         position.set(Position.PREFIX_TEMP + 1, parser.next());
 
         if (parser.hasNext()) {
+            position.setValid(BitUtil.check(status, 32 - 18));
+        } else {
             position.set(Position.PREFIX_TEMP + 2, parser.next());
             position.setValid(BitUtil.check(status, 32 - 20));
-        } else {
-            position.setValid(BitUtil.check(status, 32 - 18));
         }
 
         int lac = parser.nextHexInt();
