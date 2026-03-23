@@ -94,6 +94,41 @@ public class Gl200BinaryProtocolDecoder extends BaseProtocolDecoder {
 
         if (type == MSG_RSP_COMPRESSED) {
 
+            int count = buf.readUnsignedByte();
+
+            for (int i = 0; i < count; i++) {
+
+                Position position = new Position(getProtocolName());
+                position.setDeviceId(deviceSession.getDeviceId());
+
+                position.set(Position.KEY_BATTERY_LEVEL, battery);
+                position.set(Position.KEY_POWER, power);
+                position.set(Position.KEY_SATELLITES, satellites);
+
+                int hdop = buf.readUnsignedByte();
+                position.setValid(hdop > 0);
+                position.set(Position.KEY_HDOP, hdop);
+
+                position.setSpeed(UnitsConverter.knotsFromKph(buf.readUnsignedMedium() * 0.1));
+                position.setCourse(buf.readUnsignedShort());
+                position.setAltitude(buf.readShort());
+                position.setLongitude(buf.readInt() * 0.000001);
+                position.setLatitude(buf.readInt() * 0.000001);
+
+                position.setTime(decodeTime(buf));
+
+                position.setNetwork(new Network(CellTower.from(
+                        buf.readUnsignedShort(), buf.readUnsignedShort(),
+                        buf.readUnsignedShort(), buf.readUnsignedShort())));
+
+                buf.readUnsignedByte(); // reserved
+
+                positions.add(position);
+
+            }
+
+        } else {
+
             int count = buf.readUnsignedShort();
 
             BitBuffer bits;
@@ -145,41 +180,6 @@ public class Gl200BinaryProtocolDecoder extends BaseProtocolDecoder {
                 position.setCourse(heading);
                 position.setLongitude(longitude * 0.000001);
                 position.setLatitude(latitude * 0.000001);
-
-                positions.add(position);
-
-            }
-
-        } else {
-
-            int count = buf.readUnsignedByte();
-
-            for (int i = 0; i < count; i++) {
-
-                Position position = new Position(getProtocolName());
-                position.setDeviceId(deviceSession.getDeviceId());
-
-                position.set(Position.KEY_BATTERY_LEVEL, battery);
-                position.set(Position.KEY_POWER, power);
-                position.set(Position.KEY_SATELLITES, satellites);
-
-                int hdop = buf.readUnsignedByte();
-                position.setValid(hdop > 0);
-                position.set(Position.KEY_HDOP, hdop);
-
-                position.setSpeed(UnitsConverter.knotsFromKph(buf.readUnsignedMedium() * 0.1));
-                position.setCourse(buf.readUnsignedShort());
-                position.setAltitude(buf.readShort());
-                position.setLongitude(buf.readInt() * 0.000001);
-                position.setLatitude(buf.readInt() * 0.000001);
-
-                position.setTime(decodeTime(buf));
-
-                position.setNetwork(new Network(CellTower.from(
-                        buf.readUnsignedShort(), buf.readUnsignedShort(),
-                        buf.readUnsignedShort(), buf.readUnsignedShort())));
-
-                buf.readUnsignedByte(); // reserved
 
                 positions.add(position);
 
