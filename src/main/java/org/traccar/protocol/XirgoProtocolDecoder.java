@@ -220,7 +220,7 @@ public class XirgoProtocolDecoder extends BaseProtocolDecoder {
 
         position.setTime(dateBuilder.getDate());
 
-        return position.getDeviceId() > 0 ? position : null;
+        return null;
     }
 
     private Object decodeFixed(
