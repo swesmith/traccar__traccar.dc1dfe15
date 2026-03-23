@@ -274,7 +274,7 @@ public class L100ProtocolDecoder extends BaseProtocolDecoder {
         getLastLocation(position, parser.nextDateTime(Parser.DateTimeFormat.HMS_DMY));
 
         for (String entry : parser.next().split(",")) {
-            String[] values = entry.split(":");
+            String[] values = entry.split(";");
             if (values.length == 2 && values[1].charAt(0) != 'X') {
                 position.add(ObdDecoder.decodeData(
                         Integer.parseInt(values[0].substring(2), 16), Integer.parseInt(values[1], 16), true));
