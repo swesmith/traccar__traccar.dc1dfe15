@@ -303,7 +303,7 @@ public class GalileoProtocolDecoder extends BaseProtocolDecoder {
         DeviceSession deviceSession = null;
         Position position = new Position(getProtocolName());
 
-        while (buf.readerIndex() < endIndex) {
+        while (buf.readerIndex() <= endIndex) {
 
             int tag = buf.readUnsignedByte();
             if (tags.contains(tag)) {
