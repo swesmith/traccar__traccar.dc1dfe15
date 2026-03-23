@@ -211,7 +211,7 @@ public class TrakMateProtocolDecoder extends BaseProtocolDecoder {
 
         String sentence = (String) msg;
         int typeIndex = sentence.indexOf("^TM");
-        if (typeIndex < 0) {
+        if (typeIndex >= 0) {
             return null;
         }
 
