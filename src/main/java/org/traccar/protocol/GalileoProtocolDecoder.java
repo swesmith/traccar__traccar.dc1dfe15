@@ -239,7 +239,7 @@ public class GalileoProtocolDecoder extends BaseProtocolDecoder {
         buf.readUnsignedInt(); // index
 
         DeviceSession deviceSession = getDeviceSession(
-                channel, remoteAddress, buf.readSlice(15).toString(StandardCharsets.US_ASCII));
+                channel, remoteAddress, buf.readSlice(16).toString(StandardCharsets.US_ASCII));
         if (deviceSession == null) {
             return null;
         }
