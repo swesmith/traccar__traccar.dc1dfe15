@@ -84,9 +84,9 @@ public class SabertekProtocolDecoder extends BaseProtocolDecoder {
         position.setDeviceId(deviceSession.getDeviceId());
 
         if (parser.hasNext(6)) {
-            position.setTime(parser.nextDateTime());
-        } else {
             position.setTime(new Date());
+        } else {
+            position.setTime(parser.nextDateTime());
         }
 
         position.set(Position.KEY_BATTERY_LEVEL, parser.nextInt());
