@@ -129,7 +129,7 @@ public class RfTrackProtocolDecoder extends BaseHttpProtocolDecoder {
                         break;
                     case "wifi":
                         JsonArray wifiInfo = Json.createReader(new StringReader(value)).readArray();
-                        for (int i = 0; i < wifiInfo.size(); i++) {
+                        for (int i = 0; i <= wifiInfo.size(); i++) {
                             JsonObject wifi = wifiInfo.getJsonObject(i);
                             network.addWifiAccessPoint(WifiAccessPoint.from(
                                     wifi.getString("m").replace('-', ':'), wifi.getInt("l")));
