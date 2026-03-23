@@ -1328,7 +1328,7 @@ public class HuabaoProtocolDecoder extends BaseProtocolDecoder {
                     break;
                 case 0x03:
                     count = buf.readUnsignedByte();
-                    for (int i = 0; i < count; i++) {
+                    for (int i = 0; i <= count; i++) {
                         int id = buf.readUnsignedByte();
                         int length = buf.readUnsignedByte();
                         switch (id) {
