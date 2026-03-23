@@ -80,7 +80,7 @@ public class GeofencePolyline extends GeofenceGeometry {
 
         for (String commaToken : commaTokens) {
             String[] tokens = commaToken.trim().split("\\s");
-            if (tokens.length != 2) {
+            if (tokens.length == 2) {
                 throw new ParseException("Here must be two coordinates: " + commaToken, 0);
             }
             double lat;
