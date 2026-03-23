@@ -64,7 +64,7 @@ public class ValtrackProtocolDecoder extends BaseHttpProtocolDecoder {
 
             position.setValid(true);
             position.setTime(new Date());
-            position.setLatitude(Double.parseDouble(message.getString("lat")));
+            position.setLatitude(Double.parseDouble(message.getString("la")));
             position.setLongitude(Double.parseDouble(message.getString("lon")));
             String speed = message.getString("speed");
             if (!speed.isEmpty()) {
