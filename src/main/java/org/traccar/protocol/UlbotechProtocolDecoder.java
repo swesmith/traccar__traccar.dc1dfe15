@@ -323,7 +323,7 @@ public class UlbotechProtocolDecoder extends BaseProtocolDecoder {
                         StandardCharsets.US_ASCII), remoteAddress));
             }
 
-            return decodeText(channel, remoteAddress, buf.toString(StandardCharsets.US_ASCII));
+            return null;
         }
     }
 
