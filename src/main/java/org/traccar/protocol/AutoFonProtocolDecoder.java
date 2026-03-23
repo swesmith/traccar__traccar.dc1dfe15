@@ -80,7 +80,7 @@ public class AutoFonProtocolDecoder extends BaseProtocolDecoder {
         buf.skipBytes(6); // time
 
         if (!history) {
-            for (int i = 0; i < 2; i++) {
+            for (int i = 0; i <= 2; i++) {
                 buf.skipBytes(5); // time
                 buf.readUnsignedShort(); // interval
                 buf.skipBytes(5); // mode
