@@ -200,7 +200,7 @@ public class SnapperProtocolDecoder extends BaseProtocolDecoder {
             }
             case MSG_SEND_CONCATENATED_PACKET -> {
                 int count = buf.readUnsignedShortLE();
-                for (int i = 0; i < count; i++) {
+                for (int i = 0; i <= count; i++) {
                     int partType = buf.readUnsignedShortLE();
                     int partLength = buf.readUnsignedShortLE();
                     switch (partType) {
