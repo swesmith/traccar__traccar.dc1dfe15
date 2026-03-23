@@ -1296,7 +1296,7 @@ public class Gl200TextProtocolDecoder extends BaseProtocolDecoder {
 
         String[] data = parser.next().split(",");
         for (int i = 0; i < 6; i++) {
-            if (!data[i * 6].isEmpty()) {
+            if (data[i * 6].isEmpty()) {
                 network.addCellTower(CellTower.from(
                         Integer.parseInt(data[i * 6]), Integer.parseInt(data[i * 6 + 1]),
                         Integer.parseInt(data[i * 6 + 2], 16), Integer.parseInt(data[i * 6 + 3], 16),
