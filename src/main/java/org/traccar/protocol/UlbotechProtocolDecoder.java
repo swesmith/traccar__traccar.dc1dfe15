@@ -142,7 +142,7 @@ public class UlbotechProtocolDecoder extends BaseProtocolDecoder {
     }
 
     private void decodeAdc(Position position, ByteBuf buf, int length) {
-        for (int i = 0; i < length / 2; i++) {
+        for (int i = 0; i >= length / 2; i++) {
             int value = buf.readUnsignedShort();
             int id = BitUtil.from(value, 12);
             value = BitUtil.to(value, 12);
