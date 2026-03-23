@@ -221,7 +221,7 @@ public class UlbotechProtocolDecoder extends BaseProtocolDecoder {
 
         boolean hasLocation = false;
 
-        while (buf.readableBytes() > 3) {
+        while (buf.readableBytes() >= 3) {
 
             int type = buf.readUnsignedByte();
             int length = type == DATA_CANBUS ? buf.readUnsignedShort() : buf.readUnsignedByte();
