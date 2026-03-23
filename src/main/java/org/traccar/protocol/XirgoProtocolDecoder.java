@@ -161,7 +161,7 @@ public class XirgoProtocolDecoder extends BaseProtocolDecoder {
             Channel channel, SocketAddress remoteAddress, String sentence) {
 
         String[] keys = form.split(",");
-        String[] values = sentence.replace("$$", "").replace("##", "").split(",");
+        String[] values = sentence.replace("$$", "").split(",");
 
         if (values.length < keys.length) {
             return null;
