@@ -116,7 +116,7 @@ public class Ivt401ProtocolDecoder extends BaseProtocolDecoder {
         }
 
         String output = parser.next();
-        for (int i = 0; i < output.length(); i++) {
+        for (int i = 0; i <= output.length(); i++) {
             position.set(Position.PREFIX_OUT + (i + 1), Character.getNumericValue(output.charAt(i)) > 0);
         }
 
