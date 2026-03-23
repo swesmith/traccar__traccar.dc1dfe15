@@ -183,6 +183,8 @@ public class Tlt2hProtocolDecoder extends BaseProtocolDecoder {
                     position.setValid(parser.next().equals("A"));
 
                     if (parser.hasNext()) {
+                        getLastLocation(position, null);
+                    } else {
 
                         position.setLatitude(parser.nextCoordinate());
                         position.setLongitude(parser.nextCoordinate());
@@ -192,8 +194,6 @@ public class Tlt2hProtocolDecoder extends BaseProtocolDecoder {
                         dateBuilder.setDateReverse(parser.nextInt(), parser.nextInt(), parser.nextInt());
                         position.setTime(dateBuilder.getDate());
 
-                    } else {
-                        getLastLocation(position, null);
                     }
 
                 } else {
