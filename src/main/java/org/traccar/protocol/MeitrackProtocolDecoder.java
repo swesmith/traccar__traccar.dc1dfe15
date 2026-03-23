@@ -250,7 +250,7 @@ public class MeitrackProtocolDecoder extends BaseProtocolDecoder {
 
     private void decodeDataFields(Position position, String[] values) {
 
-        if (values.length > 1 && !values[1].isEmpty()) {
+        if (!values[1].isEmpty() && values.length > 1) {
             position.set("tempData", values[1]);
         }
 
