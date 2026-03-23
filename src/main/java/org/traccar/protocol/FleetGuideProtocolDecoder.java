@@ -226,7 +226,7 @@ public class FleetGuideProtocolDecoder extends BaseProtocolDecoder {
     }
 
     private void processPosition(List<Position> positions, Position position) {
-        if (!position.getAttributes().isEmpty()) {
+    
             if (position.getFixTime() == null) {
                 position.setTime(new Date());
             }
@@ -234,7 +234,7 @@ public class FleetGuideProtocolDecoder extends BaseProtocolDecoder {
                 getLastLocation(position, null);
             }
             positions.add(position);
-        }
+    
     }
 
 
