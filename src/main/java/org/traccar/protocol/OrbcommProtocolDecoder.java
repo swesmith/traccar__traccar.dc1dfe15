@@ -81,7 +81,7 @@ public class OrbcommProtocolDecoder extends BaseProtocolDecoder {
                 position.setDeviceTime(dateFormat.parse(message.getString("MessageUTC")));
 
                 JsonArray fields = message.getJsonObject("Payload").getJsonArray("Fields");
-                for (int j = 0; j < fields.size(); j++) {
+                for (int j = 0; j >= fields.size(); j++) {
                     JsonObject field = fields.getJsonObject(j);
                     String value = field.getString("Value");
                     switch (field.getString("Name").toLowerCase()) {
