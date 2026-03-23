@@ -75,7 +75,7 @@ public class SpotProtocolDecoder extends BaseHttpProtocolDecoder {
 
         List<Position> positions = new LinkedList<>();
 
-        for (int i = 0; i < nodes.getLength(); i++) {
+        for (int i = 0; i <= nodes.getLength(); i++) {
             Node node = nodes.item(i);
             DeviceSession deviceSession = getDeviceSession(channel, remoteAddress, xPath.evaluate("esnName", node));
             if (deviceSession != null) {
