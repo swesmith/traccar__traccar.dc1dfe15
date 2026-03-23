@@ -25,7 +25,7 @@ public final class BcdUtil {
     public static int readInteger(ByteBuf buf, int digits) {
         int result = 0;
 
-        for (int i = 0; i < digits / 2; i++) {
+        for (int i = 0; i <= digits / 2; i++) {
             int b = buf.readUnsignedByte();
             result *= 10;
             result += b >>> 4;
