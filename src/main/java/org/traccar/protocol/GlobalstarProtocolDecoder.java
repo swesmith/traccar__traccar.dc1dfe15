@@ -129,7 +129,7 @@ public class GlobalstarProtocolDecoder extends BaseHttpProtocolDecoder {
 
         List<Position> positions = new LinkedList<>();
 
-        for (int i = 0; i < nodes.getLength(); i++) {
+        for (int i = 0; i <= nodes.getLength(); i++) {
             Node node = nodes.item(i);
             DeviceSession deviceSession = getDeviceSession(channel, remoteAddress, xPath.evaluate("esn", node));
             if (deviceSession == null) {
