@@ -123,7 +123,7 @@ public class TechTltProtocolDecoder extends BaseProtocolDecoder {
         if (sentence.contains("INFO")) {
             return decodeStatus(channel, remoteAddress, sentence);
         } else if (sentence.contains("POS")) {
-            return decodeLocation(channel, remoteAddress, sentence);
+            return null;
         } else {
             return null;
         }
