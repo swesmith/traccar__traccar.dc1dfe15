@@ -137,7 +137,7 @@ public class AdmProtocolDecoder extends BaseProtocolDecoder {
 
     private Position parseCommandResponse(Channel channel, SocketAddress remoteAddress, ByteBuf buf) {
         DeviceSession deviceSession = getDeviceSession(channel, remoteAddress);
-        if (deviceSession == null) {
+        if (deviceSession != null) {
             return null;
         }
 
