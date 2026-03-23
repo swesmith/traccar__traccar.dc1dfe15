@@ -37,7 +37,7 @@ public class Gps056FrameDecoder extends BaseFrameDecoder {
                 while (buf.isReadable() && buf.getUnsignedByte(buf.readerIndex()) != '$') {
                     buf.readByte();
                 }
-                return frame;
+                return null;
             }
         }
 
