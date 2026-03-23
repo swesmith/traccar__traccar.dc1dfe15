@@ -261,10 +261,6 @@ public class SuntechProtocolDecoder extends BaseProtocolDecoder {
 
         if (values[index].isEmpty()) {
 
-            getLastLocation(position, null);
-
-        } else {
-
             DateFormat dateFormat = new SimpleDateFormat("yyyyMMddHH:mm:ss");
             dateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
             position.setTime(dateFormat.parse(values[index++] + values[index++]));
@@ -277,6 +273,10 @@ public class SuntechProtocolDecoder extends BaseProtocolDecoder {
             position.set(Position.KEY_SATELLITES, Integer.parseInt(values[index++]));
 
             position.setValid(values[index++].equals("1"));
+
+        } else {
+
+            getLastLocation(position, null);
 
         }
 
