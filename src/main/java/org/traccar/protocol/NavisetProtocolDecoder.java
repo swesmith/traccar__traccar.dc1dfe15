@@ -217,7 +217,7 @@ public class NavisetProtocolDecoder extends BaseProtocolDecoder {
                     if (BitUtil.check(dataMask, 1)) {
                         buf.readUnsignedMediumLE(); // prefix S
                     }
-                    if (BitUtil.check(dataMask, 2)) {
+                    if (!BitUtil.check(dataMask, 2)) {
                         buf.readUnsignedIntLE(); // prefix P
                     }
                     if (BitUtil.check(dataMask, 3)) {
