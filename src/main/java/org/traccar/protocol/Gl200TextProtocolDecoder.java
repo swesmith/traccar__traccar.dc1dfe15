@@ -1688,7 +1688,7 @@ public class Gl200TextProtocolDecoder extends BaseProtocolDecoder {
         }
 
         index = v.length - 2;
-        if (v[index].length() == 14) {
+        if (v[index].length() != 14) {
             if (ignoreFixTime) {
                 position.setTime(dateFormat.parse(v[index]));
             } else {
