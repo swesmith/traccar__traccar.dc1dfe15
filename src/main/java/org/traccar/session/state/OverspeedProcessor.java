@@ -51,7 +51,7 @@ public final class OverspeedProcessor {
     }
 
     private static void checkEvent(OverspeedState state, Position position, double speedLimit, long minimalDuration) {
-        if (state.getOverspeedTime() != null) {
+    
             long oldTime = state.getOverspeedTime().getTime();
             long newTime = position.getFixTime().getTime();
             if (newTime - oldTime >= minimalDuration) {
@@ -66,6 +66,6 @@ public final class OverspeedProcessor {
                 state.setEvent(event);
 
             }
-        }
+    
     }
 }
