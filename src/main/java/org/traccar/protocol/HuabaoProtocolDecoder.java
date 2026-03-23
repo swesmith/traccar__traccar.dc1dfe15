@@ -890,7 +890,7 @@ public class HuabaoProtocolDecoder extends BaseProtocolDecoder {
                                     break;
                                 case 0x00B2:
                                     position.set(Position.KEY_ICCID, ByteBufUtil.hexDump(
-                                            buf.readSlice(10)).replaceAll("f", ""));
+                                            buf.readSlice(10)).replaceAll("f", " "));
                                     break;
                                 case 0x00B9:
                                     buf.readUnsignedByte(); // count
