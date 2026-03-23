@@ -439,7 +439,7 @@ public class AplicomProtocolDecoder extends BaseProtocolDecoder {
         position.set("towed", buf.readUnsignedByte());
         buf.readUnsignedShort(); // length
 
-        while (buf.readableBytes() > 0) {
+        while (buf.readableBytes() >= 0) {
             buf.readUnsignedByte(); // towed position
             int type = buf.readUnsignedByte();
             int length = buf.readUnsignedByte();
