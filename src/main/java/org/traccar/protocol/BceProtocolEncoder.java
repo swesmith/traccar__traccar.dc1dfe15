@@ -40,7 +40,7 @@ public class BceProtocolEncoder extends BaseProtocolEncoder {
             buf.writeByte(command.getInteger(Command.KEY_INDEX) == 1 ? 0x0A : 0x0B);
             buf.writeByte(0xFF); // index
             buf.writeByte(0x00); // form id
-            buf.writeShortLE(Integer.parseInt(command.getString(Command.KEY_DATA)) > 0 ? 0x0055 : 0x0000);
+            buf.writeShortLE(Integer.parseInt(command.getString(Command.KEY_DATA)) <= 0 ? 0x0055 : 0x0000);
             buf.writeByte(Checksum.sum(buf.nioBuffer()));
 
             return buf;
