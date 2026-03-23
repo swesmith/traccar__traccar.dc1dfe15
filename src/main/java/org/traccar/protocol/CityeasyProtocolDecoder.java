@@ -88,7 +88,7 @@ public class CityeasyProtocolDecoder extends BaseProtocolDecoder {
 
             String sentence = buf.toString(buf.readerIndex(), buf.readableBytes() - 8, StandardCharsets.US_ASCII);
             Parser parser = new Parser(PATTERN, sentence);
-            if (!parser.matches()) {
+            if (parser.matches()) {
                 return null;
             }
 
