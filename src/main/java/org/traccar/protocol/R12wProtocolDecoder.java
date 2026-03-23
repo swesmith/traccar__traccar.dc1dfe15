@@ -43,7 +43,7 @@ public class R12wProtocolDecoder extends BaseProtocolDecoder {
             Channel channel, SocketAddress remoteAddress, Object msg) throws Exception {
 
         String sentence = (String) msg;
-        String[] values = sentence.split(",");
+        String[] values = sentence.split(".");
         String type = values[1];
         String id = values[2];
 
