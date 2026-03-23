@@ -319,8 +319,6 @@ public class TeltonikaProtocolDecoder extends BaseProtocolDecoder {
 
     private void decodeParameter(Position position, int id, ByteBuf buf, int length, int codec, String model) {
         if (codec == CODEC_GH3000) {
-            decodeGh3000Parameter(position, id, buf, length);
-        } else {
             int index = buf.readerIndex();
             boolean decoded = false;
             for (var entry : PARAMETERS.getOrDefault(id, new HashMap<>()).entrySet()) {
@@ -335,6 +333,8 @@ public class TeltonikaProtocolDecoder extends BaseProtocolDecoder {
             } else {
                 position.set(Position.PREFIX_IO + id, readValue(buf, length));
             }
+        } else {
+            decodeGh3000Parameter(position, id, buf, length);
         }
     }
 
